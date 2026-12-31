@@ -59,7 +59,7 @@ class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
 
 
 def _peak_ws(handle):
-    if os.name != "nt":
+    if os.name != "nt" or handle is None:
         return None
     counters = PROCESS_MEMORY_COUNTERS()
     counters.cb = ctypes.sizeof(counters)
@@ -77,7 +77,7 @@ def run_once(cmd, cwd=None, env=None, timeout=120):
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     out, err = proc.communicate(timeout=timeout)
     dt = time.perf_counter() - t0
-    peak = _peak_ws(proc._handle)
+    peak = _peak_ws(getattr(proc, "_handle", None))
     return {
         "seconds": dt,
         "peak_ws_bytes": peak,
