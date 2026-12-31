@@ -1,0 +1,727 @@
+{
+  "product": "clauseproof",
+  "organ": "income-tax",
+  "organ_version": "0.1.0",
+  "subject": "readme-example.json",
+  "summary": {
+    "blocking": 0,
+    "total": 22,
+    "verdicts": {
+      "pass": 21,
+      "fail": 0,
+      "not_applicable": 1
+    }
+  },
+  "records": [
+    {
+      "id": "tax.bonus@S164:附件1：按月换算后的综合所得税率表",
+      "rule_id": "tax.bonus",
+      "verdict": "pass",
+      "message": "全年一次性奖金 36001.00 ÷ 12 = 3000.08（商数定档，税基全额）→ 第 2 级 10.00%（速算 210.00）→ 应纳税额 3390.10；税后 32610.90",
+      "basis_ref": {
+        "clause_id": "S164:附件1：按月换算后的综合所得税率表",
+        "path": "财税〔2018〕164号 / 附件1：按月换算后的综合所得税率表",
+        "version": "2026-10-07",
+        "quote": "附件1：按月换算后的综合所得税率表"
+      },
+      "evidence": {
+        "bonus_amount": "36001.00",
+        "divisor": "12",
+        "quotient": "3000.08",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "210",
+        "tax": "3390.10",
+        "after_tax": "32610.90",
+        "policy_valid": true,
+        "policy_note": "单独计税政策有效期内（至 2021-12-31）"
+      }
+    },
+    {
+      "id": "tax.bonus.compare@S164:第一条（一）",
+      "rule_id": "tax.bonus.compare",
+      "verdict": "pass",
+      "message": "方案 A 全年总税负 11370.10 / 方案 B 11580.10；差额（A−B）-210.00 → 推荐方案 A：单独计税全年少缴 210.00",
+      "basis_ref": {
+        "clause_id": "S164:第一条（一）",
+        "path": "财税〔2018〕164号 / 第一条（一）",
+        "version": "2026-10-07",
+        "quote": "第一条（一）"
+      },
+      "evidence": {
+        "recommended": "separate",
+        "tax_difference": "-210.00",
+        "tie": false,
+        "scheme_separate": {
+          "available": true,
+          "annual_total_tax": "11370.10",
+          "bracket_index": 1,
+          "rate": "0.10",
+          "note": "单独计税政策有效期内（至 2021-12-31）"
+        },
+        "scheme_combined": {
+          "available": true,
+          "annual_total_tax": "11580.10",
+          "taxable_income": "141001.00",
+          "bracket_index": 1,
+          "rate": "0.10",
+          "note": "奖金并入全年应纳税所得额重跑综合所得税率表（可择优）"
+        },
+        "note": "全年总税负口径（已预缴为现金流不参与比较）；salary_settlement 须为不含奖金的汇算结果"
+      }
+    },
+    {
+      "id": "tax.bonus.policy@S164:第一条（一）",
+      "rule_id": "tax.bonus.policy",
+      "verdict": "pass",
+      "message": "单独计税政策有效期内（至 2021-12-31）",
+      "basis_ref": {
+        "clause_id": "S164:第一条（一）",
+        "path": "财税〔2018〕164号 / 第一条（一）",
+        "version": "2026-10-07",
+        "quote": "第一条（一）"
+      },
+      "evidence": {
+        "policy_valid": true,
+        "policy_note": "单独计税政策有效期内（至 2021-12-31）"
+      }
+    },
+    {
+      "id": "tax.bonus.trap@S164:附件1：按月换算后的综合所得税率表",
+      "rule_id": "tax.bonus.trap",
+      "verdict": "not_applicable",
+      "message": "[!!] 奖金落入临界区间 (36000.00, 38566.67)：区间内税后奖金低于左端锚点处（税率表级距机制客观呈现，非避税建议）",
+      "basis_ref": {
+        "clause_id": "S164:附件1：按月换算后的综合所得税率表",
+        "path": "财税〔2018〕164号 / 附件1：按月换算后的综合所得税率表",
+        "version": "2026-10-07",
+        "quote": "附件1：按月换算后的综合所得税率表"
+      },
+      "evidence": {
+        "in_trap": true,
+        "intervals": [
+          {
+            "lower": "36000",
+            "upper": "38566.66666666666666666666667",
+            "left_bracket_index": 0,
+            "right_bracket_index": 1
+          },
+          {
+            "lower": "144000",
+            "upper": "160500",
+            "left_bracket_index": 1,
+            "right_bracket_index": 2
+          },
+          {
+            "lower": "300000",
+            "upper": "318333.3333333333333333333333",
+            "left_bracket_index": 2,
+            "right_bracket_index": 3
+          },
+          {
+            "lower": "420000",
+            "upper": "447500",
+            "left_bracket_index": 3,
+            "right_bracket_index": 4
+          },
+          {
+            "lower": "660000",
+            "upper": "706538.4615384615384615384615",
+            "left_bracket_index": 4,
+            "right_bracket_index": 5
+          },
+          {
+            "lower": "960000",
+            "upper": "1120000",
+            "left_bracket_index": 5,
+            "right_bracket_index": 6
+          }
+        ],
+        "active": {
+          "lower": "36000",
+          "upper": "38566.66666666666666666666667",
+          "left_rate": "0.03",
+          "right_rate": "0.10",
+          "note": "区间内多发奖金 → 税后到手反而少于区间左端点处（税率表机制客观呈现，非避税建议）"
+        }
+      }
+    },
+    {
+      "id": "tax.claim:child_education@S41:第五条第一款（每个子女每月1000元）",
+      "rule_id": "tax.claim:child_education",
+      "verdict": "pass",
+      "message": "子女教育（预扣+汇算）：1000.00 元/孩/月 × 1 孩 × 分摊 100% → 年额 12000.00 元",
+      "basis_ref": {
+        "clause_id": "S41:第五条第一款（每个子女每月1000元）",
+        "path": "个人所得税专项附加扣除暂行办法 / 第五条第一款（每个子女每月1000元）",
+        "version": "2026-10-07",
+        "quote": "第五条第一款（每个子女每月1000元）"
+      },
+      "evidence": {
+        "item": "child_education",
+        "kind": "",
+        "stage": "withholding_and_settlement",
+        "monthly_amount": "1000.00",
+        "months_claimed": 12,
+        "annual_amount": "12000.00",
+        "detail": "1000.00 元/孩/月 × 1 孩 × 分摊 100%",
+        "standard_ref": {
+          "source": "S41",
+          "clause": "第五条第一款（每个子女每月1000元）"
+        }
+      }
+    },
+    {
+      "id": "tax.claim:housing_loan@S41:第十四条（首套住房贷款利息每月1000元）",
+      "rule_id": "tax.claim:housing_loan",
+      "verdict": "pass",
+      "message": "住房贷款利息（预扣+汇算）：首套住房贷款利息定额 1000.00 元/月 × 12 个月（夫妻约定由一方全额扣除） → 年额 12000.00 元",
+      "basis_ref": {
+        "clause_id": "S41:第十四条（首套住房贷款利息每月1000元）",
+        "path": "个人所得税专项附加扣除暂行办法 / 第十四条（首套住房贷款利息每月1000元）",
+        "version": "2026-10-07",
+        "quote": "第十四条（首套住房贷款利息每月1000元）"
+      },
+      "evidence": {
+        "item": "housing_loan",
+        "kind": "",
+        "stage": "withholding_and_settlement",
+        "monthly_amount": "1000.00",
+        "months_claimed": 12,
+        "annual_amount": "12000.00",
+        "detail": "首套住房贷款利息定额 1000.00 元/月 × 12 个月（夫妻约定由一方全额扣除）",
+        "standard_ref": {
+          "source": "S41",
+          "clause": "第十四条（首套住房贷款利息每月1000元）"
+        }
+      }
+    },
+    {
+      "id": "tax.claim:support_elderly@S41:第二十二条（一）（独生子女每月2000元）",
+      "rule_id": "tax.claim:support_elderly",
+      "verdict": "pass",
+      "message": "赡养老人（预扣+汇算）：独生子女定额 2000.00 元/月 × 12 个月 → 年额 24000.00 元",
+      "basis_ref": {
+        "clause_id": "S41:第二十二条（一）（独生子女每月2000元）",
+        "path": "个人所得税专项附加扣除暂行办法 / 第二十二条（一）（独生子女每月2000元）",
+        "version": "2026-10-07",
+        "quote": "第二十二条（一）（独生子女每月2000元）"
+      },
+      "evidence": {
+        "item": "support_elderly",
+        "kind": "",
+        "stage": "withholding_and_settlement",
+        "monthly_amount": "2000.00",
+        "months_claimed": 12,
+        "annual_amount": "24000.00",
+        "detail": "独生子女定额 2000.00 元/月 × 12 个月",
+        "standard_ref": {
+          "source": "S41",
+          "clause": "第二十二条（一）（独生子女每月2000元）"
+        }
+      }
+    },
+    {
+      "id": "tax.month:01@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:01",
+      "verdict": "pass",
+      "message": "第 1 月：累计收入 20000.00 − 累计减除 5000.00 − 累计专项 2250.00 − 累计专项附加 4000.00 − 累计其他 0.00 = 累计应纳税所得额 8750.00；第 1 级 3.00%（速算 0.00）→ 累计应预扣 262.50；本期应预扣 262.50（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 1,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "20000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "5000",
+        "cumulative_special_deduction": "2250.00",
+        "cumulative_special_additional_deduction": "4000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "8750.00",
+        "bracket_index": 0,
+        "rate": "0.03",
+        "quick_deduction": "0",
+        "cumulative_tax": "262.50",
+        "withheld_before": "0",
+        "withholding": "262.50",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:02@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:02",
+      "verdict": "pass",
+      "message": "第 2 月：累计收入 40000.00 − 累计减除 10000.00 − 累计专项 4500.00 − 累计专项附加 8000.00 − 累计其他 0.00 = 累计应纳税所得额 17500.00；第 1 级 3.00%（速算 0.00）→ 累计应预扣 525.00；本期应预扣 262.50（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 2,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "40000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "10000",
+        "cumulative_special_deduction": "4500.00",
+        "cumulative_special_additional_deduction": "8000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "17500.00",
+        "bracket_index": 0,
+        "rate": "0.03",
+        "quick_deduction": "0",
+        "cumulative_tax": "525.00",
+        "withheld_before": "262.50",
+        "withholding": "262.50",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:03@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:03",
+      "verdict": "pass",
+      "message": "第 3 月：累计收入 60000.00 − 累计减除 15000.00 − 累计专项 6750.00 − 累计专项附加 12000.00 − 累计其他 0.00 = 累计应纳税所得额 26250.00；第 1 级 3.00%（速算 0.00）→ 累计应预扣 787.50；本期应预扣 262.50（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 3,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "60000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "15000",
+        "cumulative_special_deduction": "6750.00",
+        "cumulative_special_additional_deduction": "12000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "26250.00",
+        "bracket_index": 0,
+        "rate": "0.03",
+        "quick_deduction": "0",
+        "cumulative_tax": "787.50",
+        "withheld_before": "525.00",
+        "withholding": "262.50",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:04@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:04",
+      "verdict": "pass",
+      "message": "第 4 月：累计收入 80000.00 − 累计减除 20000.00 − 累计专项 9000.00 − 累计专项附加 16000.00 − 累计其他 0.00 = 累计应纳税所得额 35000.00；第 1 级 3.00%（速算 0.00）→ 累计应预扣 1050.00；本期应预扣 262.50（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 4,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "80000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "20000",
+        "cumulative_special_deduction": "9000.00",
+        "cumulative_special_additional_deduction": "16000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "35000.00",
+        "bracket_index": 0,
+        "rate": "0.03",
+        "quick_deduction": "0",
+        "cumulative_tax": "1050.00",
+        "withheld_before": "787.50",
+        "withholding": "262.50",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:05@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:05",
+      "verdict": "pass",
+      "message": "第 5 月：累计收入 100000.00 − 累计减除 25000.00 − 累计专项 11250.00 − 累计专项附加 20000.00 − 累计其他 0.00 = 累计应纳税所得额 43750.00；第 2 级 10.00%（速算 2520.00）→ 累计应预扣 1855.00；本期应预扣 805.00（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 5,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "100000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "25000",
+        "cumulative_special_deduction": "11250.00",
+        "cumulative_special_additional_deduction": "20000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "43750.00",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "2520",
+        "cumulative_tax": "1855.00",
+        "withheld_before": "1050.00",
+        "withholding": "805.00",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:06@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:06",
+      "verdict": "pass",
+      "message": "第 6 月：累计收入 120000.00 − 累计减除 30000.00 − 累计专项 13500.00 − 累计专项附加 24000.00 − 累计其他 0.00 = 累计应纳税所得额 52500.00；第 2 级 10.00%（速算 2520.00）→ 累计应预扣 2730.00；本期应预扣 875.00（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 6,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "120000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "30000",
+        "cumulative_special_deduction": "13500.00",
+        "cumulative_special_additional_deduction": "24000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "52500.00",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "2520",
+        "cumulative_tax": "2730.00",
+        "withheld_before": "1855.00",
+        "withholding": "875.00",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:07@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:07",
+      "verdict": "pass",
+      "message": "第 7 月：累计收入 140000.00 − 累计减除 35000.00 − 累计专项 15750.00 − 累计专项附加 28000.00 − 累计其他 0.00 = 累计应纳税所得额 61250.00；第 2 级 10.00%（速算 2520.00）→ 累计应预扣 3605.00；本期应预扣 875.00（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 7,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "140000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "35000",
+        "cumulative_special_deduction": "15750.00",
+        "cumulative_special_additional_deduction": "28000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "61250.00",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "2520",
+        "cumulative_tax": "3605.00",
+        "withheld_before": "2730.00",
+        "withholding": "875.00",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:08@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:08",
+      "verdict": "pass",
+      "message": "第 8 月：累计收入 160000.00 − 累计减除 40000.00 − 累计专项 18000.00 − 累计专项附加 32000.00 − 累计其他 0.00 = 累计应纳税所得额 70000.00；第 2 级 10.00%（速算 2520.00）→ 累计应预扣 4480.00；本期应预扣 875.00（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 8,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "160000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "40000",
+        "cumulative_special_deduction": "18000.00",
+        "cumulative_special_additional_deduction": "32000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "70000.00",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "2520",
+        "cumulative_tax": "4480.00",
+        "withheld_before": "3605.00",
+        "withholding": "875.00",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:09@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:09",
+      "verdict": "pass",
+      "message": "第 9 月：累计收入 180000.00 − 累计减除 45000.00 − 累计专项 20250.00 − 累计专项附加 36000.00 − 累计其他 0.00 = 累计应纳税所得额 78750.00；第 2 级 10.00%（速算 2520.00）→ 累计应预扣 5355.00；本期应预扣 875.00（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 9,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "180000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "45000",
+        "cumulative_special_deduction": "20250.00",
+        "cumulative_special_additional_deduction": "36000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "78750.00",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "2520",
+        "cumulative_tax": "5355.00",
+        "withheld_before": "4480.00",
+        "withholding": "875.00",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:10@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:10",
+      "verdict": "pass",
+      "message": "第 10 月：累计收入 200000.00 − 累计减除 50000.00 − 累计专项 22500.00 − 累计专项附加 40000.00 − 累计其他 0.00 = 累计应纳税所得额 87500.00；第 2 级 10.00%（速算 2520.00）→ 累计应预扣 6230.00；本期应预扣 875.00（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 10,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "200000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "50000",
+        "cumulative_special_deduction": "22500.00",
+        "cumulative_special_additional_deduction": "40000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "87500.00",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "2520",
+        "cumulative_tax": "6230.00",
+        "withheld_before": "5355.00",
+        "withholding": "875.00",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:11@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:11",
+      "verdict": "pass",
+      "message": "第 11 月：累计收入 220000.00 − 累计减除 55000.00 − 累计专项 24750.00 − 累计专项附加 44000.00 − 累计其他 0.00 = 累计应纳税所得额 96250.00；第 2 级 10.00%（速算 2520.00）→ 累计应预扣 7105.00；本期应预扣 875.00（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 11,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "220000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "55000",
+        "cumulative_special_deduction": "24750.00",
+        "cumulative_special_additional_deduction": "44000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "96250.00",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "2520",
+        "cumulative_tax": "7105.00",
+        "withheld_before": "6230.00",
+        "withholding": "875.00",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.month:12@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.month:12",
+      "verdict": "pass",
+      "message": "第 12 月：累计收入 240000.00 − 累计减除 60000.00 − 累计专项 27000.00 − 累计专项附加 48000.00 − 累计其他 0.00 = 累计应纳税所得额 105000.00；第 2 级 10.00%（速算 2520.00）→ 累计应预扣 7980.00；本期应预扣 875.00（注：含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单））",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "month_no": 12,
+        "gross": "20000.00",
+        "tax_free": "0",
+        "special_deduction": "2250.00",
+        "special_additional_deduction": "4000.00",
+        "other_deduction": "0",
+        "cumulative_income": "240000.00",
+        "cumulative_tax_free": "0",
+        "cumulative_standard_deduction": "60000",
+        "cumulative_special_deduction": "27000.00",
+        "cumulative_special_additional_deduction": "48000.00",
+        "cumulative_other_deduction": "0",
+        "cumulative_taxable": "105000.00",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "2520",
+        "cumulative_tax": "7980.00",
+        "withheld_before": "7105.00",
+        "withholding": "875.00",
+        "note": "含社保公积金个人部分 2250.00 元/月（社保联动计算）；含专项附加扣除申报计入（明细见申报清单）"
+      }
+    },
+    {
+      "id": "tax.result@contract:ledger",
+      "rule_id": "tax.result",
+      "verdict": "pass",
+      "message": "计算完成（2019 纳税年度）：逐月 12 期，已预扣 7980.00；汇算应纳税额 7980.00（应退/应补 0.00）；申报 3 项（月合计 4000.00 / 年合计 48000.00）；年终奖单独计税 3390.10，推荐 方案A 单独计税",
+      "basis_ref": {
+        "clause_id": "contract:ledger",
+        "path": "数据契约 / 账本口径",
+        "version": "2026-10-07",
+        "quote": "一行一结论 + 条文锚点；金额 Decimal 保留两位（ROUND_HALF_UP）；计算结果为税额陈述，不是合规判定——临界区间预警记 not_applicable，不阻断"
+      },
+      "evidence": {
+        "year": 2019,
+        "months": 12,
+        "withheld_total": "7980.00",
+        "claims": 3,
+        "claims_monthly_total": "4000.00",
+        "claims_annual_total": "48000.00",
+        "settlement_only_annual_total": "0.00",
+        "refund_or_owe": "0.00",
+        "annual_tax": "7980.00",
+        "bonus_tax": "3390.10",
+        "bonus_recommended": "separate"
+      }
+    },
+    {
+      "id": "tax.settlement@S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+      "rule_id": "tax.settlement",
+      "verdict": "pass",
+      "message": "年度汇算：减除费用 60000.00，应纳税所得额 105000.00 → 第 2 级 10.00%（速算 2520.00）→ 年应纳税额 7980.00；已预扣 7980.00 → 应退税额 0.00",
+      "basis_ref": {
+        "clause_id": "S61:第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "path": "个人所得税扣缴申报管理办法（试行） / 第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）",
+        "version": "2026-10-07",
+        "quote": "第六条（累计减除费用按照5000元/月乘以当年截至本月任职受雇月份数计算）"
+      },
+      "evidence": {
+        "annual_standard_deduction": "60000.00",
+        "cumulative_taxable_income": "105000.00",
+        "bracket_index": 1,
+        "rate": "0.10",
+        "quick_deduction": "2520",
+        "annual_tax": "7980.00",
+        "withheld_total": "7980.00",
+        "refund_or_owe": "0.00",
+        "note": ""
+      }
+    },
+    {
+      "id": "tax.social@contract:social-input",
+      "rule_id": "tax.social",
+      "verdict": "pass",
+      "message": "社保公积金个人部分合计 2250.00 元/月（缴费基数 10000.00，用户输入区间 [4000.00, 25000.00]；养老 800.00、医疗 200.00、失业 50.00、公积金 1200.00）",
+      "basis_ref": {
+        "clause_id": "contract:social-input",
+        "path": "数据契约 / 社保参数属用户输入",
+        "version": "2026-10-07",
+        "quote": "社保公积金参数（缴费基数上下限与费率）全部用户输入，规则包不存全国值；缴费基数自动夹取到用户给定区间，并在出账中注明夹取"
+      },
+      "evidence": {
+        "base_input": "10000.00",
+        "clamped_base": "10000.00",
+        "base_lower": "4000.00",
+        "base_upper": "25000.00",
+        "items": [
+          {
+            "label": "养老",
+            "rate": "0.08",
+            "base": "10000.00",
+            "personal_amount": "800.00"
+          },
+          {
+            "label": "医疗",
+            "rate": "0.02",
+            "base": "10000.00",
+            "personal_amount": "200.00"
+          },
+          {
+            "label": "失业",
+            "rate": "0.005",
+            "base": "10000.00",
+            "personal_amount": "50.00"
+          },
+          {
+            "label": "公积金",
+            "rate": "0.12",
+            "base": "10000.00",
+            "personal_amount": "1200.00"
+          }
+        ],
+        "total": "2250.00",
+        "clamp_note": ""
+      }
+    }
+  ]
+}

@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.2.0-rust] - 2026-12-31
+
+> **全量 Rust 重写**：sdc-core + sdc-cli + sdc-gui（egui/eframe）。旧 Python 实现保留在 `legacy` 分支与 tag v0.1.0 / v0.1.1，`main` 自本版起只含 Rust。
+
+### 新增
+
+- `crates/sdc-core`：kb（schema/引用完整性/三档门控/数据指纹/缓存索引）、expr（白名单 AST 求值，无 eval）、
+  engine（单位/参数卡/分组与线性查表/不动点求解/限值/渲染）、parse（docx/txt/md 读取、9 条槽位抽取式、
+  IR 写读与校验、最小 OOXML zip 写/读）、rules（闸门矩阵、规则引擎、发现排序）、checklist（107 条，
+  人工答复合流）、report（三类 docx 交付物 + 0 外链/占位符元数据/免责声明自检）、selfcheck（三档看板 +
+  推进看板 + 核对队列）、bench（算例/自校验/解析 F1/核查检出）、suite（四基准合一 + 指标表）、
+  synth（splitmix64 语料）、commands（CLI 与 GUI 共用命令层）、paths、util。
+- `crates/sdc-cli`：二进制 `sdc`，argparse 兼容参数解析（含全部 help 文案、错误文案、退出码 0/1/2、
+  Windows 文本模式 CRLF），`examples/inproc_bench` 进程内基准驱动。
+- `crates/sdc-gui`：二进制 `sdc-gui`，egui/eframe 原生五页签（验算台 / 设计说明核查 / 规范检查单 /
+  报告导出 / 知识库与状态），中文从系统字体读取并回退；`--autotest` 程序化验收与 `--screenshot` 首帧截图。
+- `harness/`：`diff_harness.py`（92 用例）、`bench_harness.py`（cold/inproc）、`check_artifacts.py`
+  （24 份 IR + 3 类 docx 字节对比）、`prepare_diff.py`、`py_inproc_driver.py`、`cases/`；`tools/check_data_sha256.py`
+  数据包冻结（43 文件）。
+- 双轨 CI：legacy Python（legacy 分支 3.12 跑 pytest）+ Rust fmt/clippy/test + 差分（92 用例 + 产物字节 + 数据包 sha256）+ 基准 + 仓库卫生。
+
+### 性能与等价（本机实测，2026-12-31）
+
+- 差分：92/92 用例 stdout/stderr/退出码逐字节一致；24 份 IR 与三类 docx 字节与 legacy 一致且两次导出稳定。
+- `bench --all` 进程内：legacy 1220.958 ms（Phase-1 基线）/ 2117.116 ms（同次配对）→ Rust 25.927 ms，
+  **47×（对 Phase-1）/ 81.7×（同次配对）**，属架构收益（进程内并行解析 + KB 缓存，取代 legacy 两次起子进程）。
+- `run` 单模块 14.657 → 0.823 ms（**17.8×**）；`selfcheck` 18.955 → 1.933 ms（9.8×）；
+  `bench --audit` 138.4 → 4.84 ms（28.6×）。
+- GUI 分发包 44.05 MB → 3.26 MB（**13.5×**）；CLI 分发包 5.87 MB → 1.45 MB（4.0×）。
+- 未达预期如实登记：GUI 首帧 0.329 s（≈legacy offscreen 0.342 s，未达 0.1 s）、GUI 峰值内存 108.9 MB
+  （高于 legacy 26–29 MB）、CLI 冷启动 5.4–8.1×（受进程创建地板限制）、`bench --parse/--audit` 进程内倍数为 0.4×/0.2×。
+- 其余见 README「基准」「100× 口径」两节。
+
+### 变更 / 移除
+
+- `main` 移除 Python 源码（`src/` `tests/` `scripts/` `pyproject.toml` `sdc.spec`），保留 `data/` `docs/` `plan/`；
+  `tests/fixtures/` 移至 `fixtures/`。
+- 引擎口径版本保持 `0.1.1`（`sdc --version` 输出 `sdc 0.1.1`，与 legacy 逐字节一致）。
+
 本项目的版本分两层：
 
 - **代码版本**（本文件）：修 bug、加功能、改交付形态

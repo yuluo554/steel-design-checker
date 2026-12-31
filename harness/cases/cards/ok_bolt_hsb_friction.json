@@ -1,0 +1,25 @@
+{
+  "bolt_count": 4,
+  "bolt_grade": "10.9",
+  "case_id": "CARD-A4",
+  "connection_type": "摩擦型",
+  "forces": {
+    "V": 80000.0
+  },
+  "group": {
+    "n_x": 2,
+    "n_y": 2,
+    "pitch": 80.0
+  },
+  "hole_type": "标准孔",
+  "load_state": "受剪",
+  "module": "bolt_hsb_friction",
+  "n_f": 2,
+  "steel_grade": "Q235",
+  "surface_treatment": "喷砂",
+  "thickness_group": "t<=16",
+  "units": {
+    "force": "N",
+    "length": "mm"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "CARD-A2",
+  "forces": {
+    "N": 100000.0
+  },
+  "h_f": 10.0,
+  "l_w": 100.0,
+  "load_direction": "侧面",
+  "module": "fillet_weld",
+  "n_welds": 2,
+  "steel_grade": "Q999",
+  "t_min": 10.0,
+  "thickness_group": "t<=16",
+  "units": {
+    "force": "N",
+    "length": "mm"
+  }
+}

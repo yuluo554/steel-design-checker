@@ -1,0 +1,58 @@
+{
+  "product": "clauseproof",
+  "organ": "extreme-terms",
+  "organ_version": "0.0.1",
+  "subject": "readme-example.json",
+  "summary": {
+    "blocking": 2,
+    "total": 2,
+    "verdicts": {
+      "pass": 0,
+      "fail": 2,
+      "not_applicable": 0
+    }
+  },
+  "records": [
+    {
+      "id": "scan.result@contract:wordlist",
+      "rule_id": "scan.result",
+      "verdict": "fail",
+      "message": "命中 1 条（生效词条 133 条；风险分布 high=1）",
+      "basis_ref": {
+        "clause_id": "contract:wordlist",
+        "path": "数据契约 / 词表门控",
+        "version": "2026-10-15",
+        "quote": "词条须 status=verified 且锚点可解析：锚点条款须在条文库；basis=literal 时词面须逐字出现在该条款正文；不满足即不生效并列入未启用清单"
+      },
+      "evidence": {
+        "hits": 1,
+        "active": 133,
+        "inactive": 0,
+        "risk_counts": {
+          "high": 1
+        }
+      }
+    },
+    {
+      "id": "term:绝对化用语:销量第一:L1C11@advertising-law:第九条",
+      "rule_id": "term:绝对化用语:销量第一:L1C11",
+      "verdict": "fail",
+      "message": "命中极限/违禁用语「销量第一」（类别 绝对化用语，风险 high；上下文：本款产品是全效之王，销量第一。）——删除绝对化表述，改为可核实的客观描述（如具体数据并附出处）",
+      "basis_ref": {
+        "clause_id": "advertising-law:第九条",
+        "path": "《中华人民共和国广告法》 / 第九条",
+        "version": "2026-10-15",
+        "quote": "第九条　广告不得有下列情形：\n（一）使用或者变相使用中华人民共和国的国旗、国歌、国徽，军旗、军歌、军徽；\n（二）使用或者变相使用国家机关、国家机关工作人员的名义或者形象；\n（三）使用“国家级”、“最高级”、“最佳”等用语；\n（四）损害国家的尊严或者利益，泄露国家秘密；\n（五）妨碍社会安定，损害社会公共利益；\n（六）危害人身、财产安全，泄露个人隐私；\n（七）妨碍社会公共秩序或者违背社会良好风尚；\n（八）含有淫秽、色情、赌博、迷信、恐怖、暴力的内容；\n（九）含有民族、种族、宗教、性别歧视的内容；\n（十）妨碍环境、自然资源或者文化遗产保护；\n（十一）法律、行政法规规定禁止的其他情形。"
+      },
+      "evidence": {
+        "word": "销量第一",
+        "category": "绝对化用语",
+        "risk": "high",
+        "line": 1,
+        "col": 11,
+        "context": "本款产品是全效之王，销量第一。",
+        "suggestion": "删除绝对化表述，改为可核实的客观描述（如具体数据并附出处）"
+      }
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "generator": "harness/gen_golden.py",
+  "files": [
+    {
+      "file": "edge/empty_containers.expected",
+      "bytes": 312,
+      "sha256": "6c4feb1491bbaab4fde0e9056f0bc9baf438055285a43fe46c5870b07dc72cfb",
+      "source": "python json.dumps(json.loads(edge/empty_containers.json), ensure_ascii=False, indent=2)",
+      "note": ""
+    },
+    {
+      "file": "edge/scalars.expected",
+      "bytes": 428,
+      "sha256": "00f1f2fcc25f5a8039ccbf441d71aa050f28f6ff74489c6e6b29299461995aac",
+      "source": "python json.dumps(json.loads(edge/scalars.json), ensure_ascii=False, indent=2)",
+      "note": ""
+    },
+    {
+      "file": "edge/string_escapes.expected",
+      "bytes": 534,
+      "sha256": "c0a15a9e1b4c4e15bd790c2ec4bf80e5251ef60e3247450b592b904efb57e69d",
+      "source": "python json.dumps(json.loads(edge/string_escapes.json), ensure_ascii=False, indent=2)",
+      "note": ""
+    },
+    {
+      "file": "edge/floats.expected",
+      "bytes": 584,
+      "sha256": "5d6c89c6ad42e44b1cb4bd1eafd456b89229ff82bba48e8f5f7383085f13c7c1",
+      "source": "python json.dumps(json.loads(edge/floats.json), ensure_ascii=False, indent=2)",
+      "note": ""
+    },
+    {
+      "file": "edge/nested_mixed.expected",
+      "bytes": 848,
+      "sha256": "26f81a3b415425900d1a596cb8d9ccd05e1c5049c4c7dd66522debff5231b48c",
+      "source": "python json.dumps(json.loads(edge/nested_mixed.json), ensure_ascii=False, indent=2)",
+      "note": ""
+    },
+    {
+      "file": "edge/keys_order.expected",
+      "bytes": 159,
+      "sha256": "f9430315010c886bed8d8d36a2a18e4580d6cf1b43a7ba9f0729f4401d606755",
+      "source": "python json.dumps(json.loads(edge/keys_order.json), ensure_ascii=False, indent=2)",
+      "note": ""
+    },
+    {
+      "file": "floats/corpus.tsv",
+      "bytes": 155244,
+      "sha256": "fc9bfc9c3e4955886b8cd54583575f96f8c54b5a5f7d0f86f12c2f3c50cbb5e6",
+      "source": "python json.dumps(float) for 4357 edge+random f64 bit patterns (seed 20261231)",
+      "note": ""
+    },
+    {
+      "file": "parse_errors.json",
+      "bytes": 5876,
+      "sha256": "8ce2ac7244216372074946210e19edd25572b5f855ceddb23157e8722a4e791d",
+      "source": "python json.loads(invalid) -> str(JSONDecodeError) for 61 malformed inputs",
+      "note": ""
+    },
+    {
+      "file": "byteproof/artifact-drift.json",
+      "bytes": 1385,
+      "sha256": "9b0577dfb703e4528051faf081372dd063340ea3a14fa1d0b19d55ab018b6a15",
+      "source": "byteproof check artifact-drift --input samples/artifact-drift.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/cert-ledger.json",
+      "bytes": 4555,
+      "sha256": "9216804adadbfdda5d67aa8faadbde185c557915dcbe4ba35ad3b9886f2a97ce",
+      "source": "byteproof check cert-ledger --input samples/cert-ledger.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/config-drift.json",
+      "bytes": 2385,
+      "sha256": "ca7aefec582ddc68a950597d3d1e3689b7abe77797e3d47fed14410c500db884",
+      "source": "byteproof check config-drift --input samples/config-drift.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/contract-drift.json",
+      "bytes": 2370,
+      "sha256": "6992900aa5dd14a82a97dfc5443a45675adb8e528861891684818a35f3868f75",
+      "source": "byteproof check contract-drift --input samples/contract-drift.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/depcheck-live.json",
+      "bytes": 3514,
+      "sha256": "cea60297d7bb7a4f56c2a09206b00caecd46c9a33929b740d4c74c440ee57f5a",
+      "source": "byteproof check depcheck-live --input samples/depcheck-live.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/http-semantics.json",
+      "bytes": 1363,
+      "sha256": "fb5a79c2d84b8daded12017d800233d381631b097cdd511d878cfd42d7b88b09",
+      "source": "byteproof check http-semantics --input samples/http-semantics.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/image-oracle.json",
+      "bytes": 1208,
+      "sha256": "8af6c17e1774834f22ebd864a28ba8c2d9c9768bc65b29b5fbb4469a1720ec87",
+      "source": "byteproof check image-oracle --input samples/image-oracle.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/media-trace.json",
+      "bytes": 941,
+      "sha256": "ce57957c9611a29ebb2476f4c681f16cc59e17cf9e749cb45c84f24af1ee35e4",
+      "source": "byteproof check media-trace --input samples/media-trace.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/media-type-check.json",
+      "bytes": 277,
+      "sha256": "943f71c8004d6a5a74499688f46c1c33cb3e4f9ff25c7c3150aa12e76fce2d7f",
+      "source": "byteproof check media-type-check --input samples/media-type-check.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/merge-fidelity.json",
+      "bytes": 1400,
+      "sha256": "bfa8ac125ef1fabf36d38a460068a8cce67e35da18dc0796fe82fa5b31e4f9c4",
+      "source": "byteproof check merge-fidelity --input samples/merge-fidelity.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/mojibake-forensics.json",
+      "bytes": 9025,
+      "sha256": "5594dc210eb6252c453cc5ae15f7da5146e969f72609b982352abb72ecf768bf",
+      "source": "byteproof check mojibake-forensics --input samples/mojibake-forensics.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/sqltrace.json",
+      "bytes": 5154,
+      "sha256": "44b48aa2ca5581a4c0cb1a87279ea92412c1035cb5a7f44e7b2e654c9ecc060e",
+      "source": "byteproof check sqltrace --input samples/sqltrace.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/subset-audit.json",
+      "bytes": 4279,
+      "sha256": "aa3bbecafcddc84ffcdbedc180c0277aa594cd92d2ffca63afb6d0b2d022c6d3",
+      "source": "byteproof check subset-audit --input samples/subset-audit.minimal.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "byteproof/testdeck.json",
+      "bytes": 6271,
+      "sha256": "3264dee70f97a4f47bec5712e9ddfdfc624b3ecff885ac0f9d197e063aea4dc2",
+      "source": "byteproof check testdeck --input samples/testdeck.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/version-audit.json",
+      "bytes": 1096,
+      "sha256": "62b665a0e91deb8f8cc3c10da981d39745ba3aac66445ceec3c18f60a75fba47",
+      "source": "byteproof check version-audit --input samples/version-audit.minimal.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "byteproof/_list.json",
+      "bytes": 3525,
+      "sha256": "0431f3387a36c94fb561d256d16dff8f3877232f2fa9ce2af6deb773d9aa1273",
+      "source": "byteproof list --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/_list.json",
+      "bytes": 1589,
+      "sha256": "e3317ca45f2394165616dd1c2c15d1ab160b052ae94dc4ed11431abf1c0ad6c0",
+      "source": "speccalc list --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/steel-member-a2-fillet-weld.json",
+      "bytes": 1370,
+      "sha256": "7412987368866906fe692fd42486cf5aff7c26b6c89ba23acf4b9e92a4fd6e9a",
+      "source": "speccalc check steel-member --input samples/steel-member/a2-fillet-weld.json --basis samples/basis.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "speccalc/steel-member-fillet-front-ok.json",
+      "bytes": 1425,
+      "sha256": "9d7fba0540c5c8919f2809efc3c8db7adb42e5a85f554fc9a63bfafbca807e74",
+      "source": "speccalc check steel-member --input samples/steel-member/fillet-front-ok.json --basis samples/basis.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/steel-member-fillet-front-rejected.json",
+      "bytes": 1437,
+      "sha256": "d3d46a7f444c2de5cde4db6c3a3a7c5a9a7de330c2de22cef400d4e5a07c67dd",
+      "source": "speccalc check steel-member --input samples/steel-member/fillet-front-rejected.json --basis samples/basis.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "speccalc/steel-member-butt-weld-ok.json",
+      "bytes": 2406,
+      "sha256": "4ac80625c6d93e147864d9ff856166fedfb59ba618ab6abc0dfd384959a1ecca",
+      "source": "speccalc check steel-member --input samples/steel-member/butt-weld-ok.json --basis samples/basis.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/steel-member-butt-weld-rejected.json",
+      "bytes": 2419,
+      "sha256": "7688df699357a3037cb1acb74cf4356f1f808daa5a33a7ab5781a82730668754",
+      "source": "speccalc check steel-member --input samples/steel-member/butt-weld-rejected.json --basis samples/basis.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "speccalc/steel-member-butt-weld-tension-only.json",
+      "bytes": 1337,
+      "sha256": "4cba0c149575462e0724d563c00a3a86694be315a522d260231af3fcdeffa5c2",
+      "source": "speccalc check steel-member --input samples/steel-member/butt-weld-tension-only.json --basis samples/basis.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/steel-member-bolt-normal-ok.json",
+      "bytes": 2452,
+      "sha256": "dfee62bc6b10708b94384bba22b7e9ef4c9164cce2dd9655c2a2d5f680995548",
+      "source": "speccalc check steel-member --input samples/steel-member/bolt-normal-ok.json --basis samples/basis.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/steel-member-bolt-normal-rejected.json",
+      "bytes": 2464,
+      "sha256": "6f63a4a38b2c6da5a90971f4a49a1851cef0dbdc3c212f8c7a1f7541c9c20249",
+      "source": "speccalc check steel-member --input samples/steel-member/bolt-normal-rejected.json --basis samples/basis.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "speccalc/steel-member-hsb-friction-ok.json",
+      "bytes": 1439,
+      "sha256": "349edac9b25af02e4e67164164b43fe0d0d91e813eb351fcd862c2cbf2e92780",
+      "source": "speccalc check steel-member --input samples/steel-member/hsb-friction-ok.json --basis samples/basis.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/steel-member-hsb-friction-rejected.json",
+      "bytes": 1452,
+      "sha256": "81ff3b7611dae9bd09a913650d5c322a458df22744e08202ef6337c54fdcaed6",
+      "source": "speccalc check steel-member --input samples/steel-member/hsb-friction-rejected.json --basis samples/basis.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "speccalc/steel-member-column-buckling-ok.json",
+      "bytes": 2314,
+      "sha256": "9159120578dc85697c3d3a5ecbde5fe9c16975c87a6040b479a597396c485b13",
+      "source": "speccalc check steel-member --input samples/steel-member/column-buckling-ok.json --basis samples/basis.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/steel-member-column-stability-rejected.json",
+      "bytes": 2330,
+      "sha256": "a1915f7bbcaa4ba49236da190cbb019b861bc0c18e7d5a7bdaaa4caaaab113db",
+      "source": "speccalc check steel-member --input samples/steel-member/column-stability-rejected.json --basis samples/basis.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "speccalc/steel-member-column-slenderness-rejected.json",
+      "bytes": 2332,
+      "sha256": "484dae688eedd9ae48cb392f55a50b4c3164c5235e2ed45697961aaae74b25be",
+      "source": "speccalc check steel-member --input samples/steel-member/column-slenderness-rejected.json --basis samples/basis.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "speccalc/steel-member-unicode-escapes.json",
+      "bytes": 1374,
+      "sha256": "a3d7bd4fe12106c92374afd55f85077dee7053f8e3b8bec5f66bd6e0475bd42d",
+      "source": "speccalc check steel-member --input samples/steel-member/unicode-escapes.json --basis samples/basis.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/steel-member-float-edges.json",
+      "bytes": 2469,
+      "sha256": "fb61bec94a12d84ea9e542aeed8c09d89b91ec85aa7dea99d5d984620ef6ee7a",
+      "source": "speccalc check steel-member --input samples/steel-member/float-edges.json --basis samples/basis.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "speccalc/steel-member-float-large.json",
+      "bytes": 2345,
+      "sha256": "eaaee1446e4c141bac33c0ca0da20f738be51263b9ec371b45af536ed07540f4",
+      "source": "speccalc check steel-member --input samples/steel-member/float-large.json --basis samples/basis.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "speccalc/steel-member-minimal-design-values.json",
+      "bytes": 1382,
+      "sha256": "88ab5a222734bc79952937f5e7d85cb07b10ffb76125db7783a517f9fe815fa8",
+      "source": "speccalc check steel-member --input samples/steel-member/minimal-design-values.json --basis samples/basis.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "clauseproof/income-tax.readme-example.json",
+      "bytes": 36810,
+      "sha256": "e2ce8c1547362bcb8b678d1e48aa4da8d4db137c4c936f7590cb5f06afc95981",
+      "source": "clauseproof check income-tax --input samples/income-tax/readme-example.json --basis src/clauseproof/packs/income-tax/data/clauses.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "clauseproof/labor-entitlement.case-readme.json",
+      "bytes": 6026,
+      "sha256": "34884dde24007899807f60f3c7372873dd226dde5bbda55dc7afe1f95554ea22",
+      "source": "clauseproof check labor-entitlement --input samples/labor-entitlement/case-readme.json --basis src/clauseproof/packs/labor-entitlement/data/clauses.json --json",
+      "note": "legacy rc=0"
+    },
+    {
+      "file": "clauseproof/food-label.label-sample.json",
+      "bytes": 40082,
+      "sha256": "7775664a2900676aaf2a80355be915a7739b2f4c58e98814a31275aec07c2d64",
+      "source": "clauseproof check food-label --input samples/food-label/label-sample.json --basis src/clauseproof/packs/food-label/data/clauses.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "clauseproof/bid-conformity.subject-demo-goods-1.json",
+      "bytes": 4198,
+      "sha256": "a7758493344bfd549006df806a610ddd6a374e227c99d5fe37e86fd8b675bc88",
+      "source": "clauseproof check bid-conformity --input samples/bid-conformity/subject-demo-goods-1.json --basis src/clauseproof/packs/bid-conformity/data/clauses.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "clauseproof/extreme-terms.readme-example.json",
+      "bytes": 2823,
+      "sha256": "abb8aa9de1d17a52867672f3a5cd5a9c10842348052bfa9f8269de8698f4dad3",
+      "source": "clauseproof check extreme-terms --input samples/extreme-terms/readme-example.json --basis src/clauseproof/packs/extreme-terms/data/clauses.json --json",
+      "note": "legacy rc=1"
+    },
+    {
+      "file": "clauseproof/policy-review.policy-case-01.json",
+      "bytes": 6045,
+      "sha256": "44cb1856f0673fd01caa5cab4d1b82a33bd60602d96bda07283c6a26b69a1581",
+      "source": "clauseproof check policy-review --input samples/policy-review/policy-case-01.json --basis src/clauseproof/packs/policy-review/data/clauses.json --json",
+      "note": "legacy rc=1"
+    }
+  ]
+}

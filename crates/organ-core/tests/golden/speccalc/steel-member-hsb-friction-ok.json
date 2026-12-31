@@ -1,0 +1,50 @@
+{
+  "product": "speccalc",
+  "organ": "steel-member",
+  "organ_version": "0.1.0",
+  "subject": "hsb-friction-ok.json",
+  "summary": {
+    "blocking": 0,
+    "total": 1,
+    "verdicts": {
+      "ok": 1,
+      "rejected": 0
+    }
+  },
+  "records": [
+    {
+      "id": "hsb.friction@GB 50017-2017:11.4.2",
+      "item_id": "hsb.friction",
+      "verdict": "ok",
+      "message": "hsb.friction：作用 100000 N / 抗力 125550 N = 0.7965",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "11.4.2",
+        "version": "2017",
+        "text": "高强度螺栓摩擦型连接应按摩擦面抗滑移承载力验算。"
+      },
+      "evidence": {
+        "formula": "高强螺栓摩擦型：k × n_f × μ × P ≥ N_v",
+        "check": "hsb.friction",
+        "ratio": 0.796495420151334,
+        "ratio_tol": 0.001,
+        "need_adjust": false,
+        "verdict_rule": "ratio <= 1 + 1e-3 记 ok；否则 rejected（need_adjust 只作提示，不改结论）",
+        "demand": 100000.0,
+        "capacity": 125550.00000000001,
+        "unit": "N",
+        "expression": "N_v ≤ k × n_f × μ × P（ratio = N_v / 抗力）",
+        "n_f": 2.0,
+        "bolt_count": 4.0,
+        "N_v": 100000.0,
+        "k": 0.9,
+        "mu": 0.45,
+        "P": 155000.0,
+        "limit_key": "P_hsb",
+        "limit_value": 155000.0,
+        "module": "bolt_hsb_friction",
+        "case_id": "SMOKE-HSB-OK"
+      }
+    }
+  ]
+}

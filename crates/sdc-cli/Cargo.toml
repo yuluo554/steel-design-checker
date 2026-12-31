@@ -1,0 +1,19 @@
+[package]
+name = "sdc-cli"
+description = "Byte-compatible CLI for steel-design-checker."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "sdc"
+path = "src/main.rs"
+
+[[example]]
+name = "inproc_bench"
+path = "examples/inproc_bench.rs"
+
+[dependencies]
+organ-core = { path = "../organ-core" }
+sdc-core = { path = "../sdc-core" }

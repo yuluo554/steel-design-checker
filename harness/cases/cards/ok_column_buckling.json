@@ -1,0 +1,21 @@
+{
+  "A": 1000.0,
+  "case_id": "CARD-A5",
+  "forces": {
+    "N": 97000.0
+  },
+  "i_x": 50.0,
+  "i_y": 40.0,
+  "l_0x": 1000.0,
+  "l_0y": 800.0,
+  "module": "column_buckling",
+  "section": "双轴对称工字形（夹具）",
+  "section_class": "b",
+  "steel_grade": "Q345",
+  "thickness_group": "t<=16",
+  "units": {
+    "area": "mm2",
+    "force": "N",
+    "length": "mm"
+  }
+}

@@ -1,0 +1,2216 @@
+{
+  "product": "steel-design-checker",
+  "config": "<redacted-home>\\bunny\\spaces\\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\\artifacts\\rewrite\\steel-design-checker\\harness\\cases\\sdc.json",
+  "summary": {
+    "total": 92,
+    "passed": 92,
+    "failed": 0,
+    "errors": 0
+  },
+  "cases": [
+    {
+      "id": "help top",
+      "args": [
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1402,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1402,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "version",
+      "args": [
+        "--version"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 11,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 11,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "no args",
+      "args": [],
+      "python": {
+        "rc": 2,
+        "stdout_len": 1402,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 1402,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bogus cmd",
+      "args": [
+        "bogus"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 282,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 282,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "sub help selfcheck",
+      "args": [
+        "selfcheck",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 164,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 164,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "sub help synth",
+      "args": [
+        "synth",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 258,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 258,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "sub help run",
+      "args": [
+        "run",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 513,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 513,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "sub help bench",
+      "args": [
+        "bench",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1417,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1417,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "sub help parse",
+      "args": [
+        "parse",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 864,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 864,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "sub help check",
+      "args": [
+        "check",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 356,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 356,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "sub help checklist",
+      "args": [
+        "checklist",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 548,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 548,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "sub help report",
+      "args": [
+        "report",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 550,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 550,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "sub help gui",
+      "args": [
+        "gui",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 224,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 224,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "run missing --case",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 219,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 219,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "run bad option",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "x.json",
+        "--nope"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 172,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 172,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "run bad module choice",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "x.json",
+        "--module",
+        "bad"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 311,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 311,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "selfcheck text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "selfcheck"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 11030,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 11030,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "selfcheck json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "selfcheck",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 104427,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 104427,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "run A2 text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "{workspace}/data/examples/A2-fillet-weld.json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 1790,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 1790,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "run A2 json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "{workspace}/data/examples/A2-fillet-weld.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 2064,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 2064,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "run A5 text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "{workspace}/data/examples/A5-column-buckling.json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 1376,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 1376,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "run A5 json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "{workspace}/data/examples/A5-column-buckling.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 1436,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 1436,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "run module mismatch",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--module",
+        "butt_weld",
+        "--case",
+        "{workspace}/data/examples/A2-fillet-weld.json"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 65,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 65,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "run missing file",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "nope/missing.json"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 82,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 82,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "synth check",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "synth",
+        "--check"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 48,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 48,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench cases",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 778,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 778,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench cases json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 480,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 480,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench allow",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--allow-indeterminate"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 900,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 900,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench allow json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--json",
+        "--allow-indeterminate"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 478,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 478,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench multi",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--all"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 68,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 68,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench parse no ir-dir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--parse"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 73,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 73,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench parse allow",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--parse",
+        "--allow-indeterminate"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 141,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 141,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench cases workdir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--workdir",
+        "x"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 75,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 75,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench sweep ir-dir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--sweep",
+        "--ir-dir",
+        "x"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 117,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 117,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse no args",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 67,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 67,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse both",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "a",
+        "--dir",
+        "b"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 67,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 67,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse missing dir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--dir",
+        "nope_dir"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 34,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 34,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse single docx text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/data/synth/docx/SYNTH-0013.docx",
+        "--out",
+        ".work/out/one.ir.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1217,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1217,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse single docx json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/data/synth/docx/SYNTH-0013.docx",
+        "--out",
+        ".work/out/one.ir.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 4008,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 4008,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse single txt",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/fixtures/rules_kb/docs/doc_low.txt",
+        "--out",
+        ".work/out/low.ir.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1029,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1029,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse single module",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/data/synth/docx/SYNTH-0005.docx",
+        "--out",
+        ".work/out/five.ir.json",
+        "--module",
+        "fillet_weld"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 565,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 565,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse bad format",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/data/README.md"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 982,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 982,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse batch",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--dir",
+        "{workspace}/data/synth/docx",
+        "--out-dir",
+        ".work/out/batch"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 2256,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 2256,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "check missing ir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 124,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 124,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "check 0013 text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/one.ir.json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 2015,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 2015,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "check 0013 json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 2601,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 2601,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "check 0000 text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/batch/SYNTH-0000.ir.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1043,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1043,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "check 0000 json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/batch/SYNTH-0000.ir.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1320,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1320,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "check --out",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--out",
+        ".work/out/check.docx"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 2054,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 2054,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "checklist no ir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 17270,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 17270,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "checklist no ir json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 111671,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 111671,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "checklist with ir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--ir",
+        ".work/out/one.ir.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 17322,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 17322,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "checklist with ir json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 111449,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 111449,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "checklist answers",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--answers",
+        "{workspace}/harness/cases/answers.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 17526,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 17526,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "checklist --out",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--out",
+        ".work/out/checklist.docx"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 17365,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 17365,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report missing out",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "report",
+        "--case",
+        "x.json"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 234,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 234,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report A2",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "report",
+        "--case",
+        "{workspace}/data/examples/A2-fillet-weld.json",
+        "--out",
+        ".work/out/r-a2.docx"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 151,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 151,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report A5",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "report",
+        "--case",
+        "{workspace}/data/examples/A5-column-buckling.json",
+        "--out",
+        ".work/out/r-a5.docx"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 151,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 151,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "data dir nonexistent",
+      "args": [
+        "--data-dir",
+        "nonexistent_dir",
+        "selfcheck"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 206,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 206,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "untracked option before cmd",
+      "args": [
+        "--nope",
+        "selfcheck"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 172,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 172,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "data-dir missing value",
+      "args": [
+        "--data-dir"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 184,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 184,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run butt_weld json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_butt_weld.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1820,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1820,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run butt_weld text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_butt_weld.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1250,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1250,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run fillet_weld json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_fillet_weld.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 2558,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 2558,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run fillet_weld text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_fillet_weld.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1551,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1551,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run bolt_normal json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_bolt_normal.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 2060,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 2060,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run bolt_normal text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_bolt_normal.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1303,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1303,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run bolt_hsb_friction json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_bolt_hsb_friction.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1350,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1350,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run bolt_hsb_friction text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_bolt_hsb_friction.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 999,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 999,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run column_buckling json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_column_buckling.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1758,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1758,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture run column_buckling text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_column_buckling.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1194,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1194,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture unit variant",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_fillet_kn_cm.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 2558,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 2558,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture broken grade",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/broken_grade.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 127,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 127,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture forbidden slot",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/forbidden_slot.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 129,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 129,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture bad forces",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/bad_forces.json"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 87,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 87,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture missing required",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/missing_required.json"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 56,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 56,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture bad group",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/bad_group.json"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 51,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 51,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture a5 out of range",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/a5_out_of_range.json",
+        "--json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 268,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 268,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture bench json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "bench",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 2000,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 2000,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture selfcheck json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "selfcheck",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 7844,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 7844,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "fixture report",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "report",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_fillet_weld.json",
+        "--out",
+        ".work/out/r-fix.docx"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 147,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 147,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench parse",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--parse",
+        "--ir-dir",
+        "{workspace}/.work/ir"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1098,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1098,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench parse json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--parse",
+        "--ir-dir",
+        "{workspace}/.work/ir",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 5747,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 5747,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench audit",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--audit",
+        "--ir-dir",
+        "{workspace}/.work/ir"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1228,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1228,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench audit json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--audit",
+        "--ir-dir",
+        "{workspace}/.work/ir",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 5304,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 5304,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench all text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--all",
+        "--workdir",
+        ".work/suite"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 3252,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 3252,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench all json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--all",
+        "--json",
+        "--workdir",
+        ".work/suite"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 11903,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 11903,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench all markdown",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--all",
+        "--markdown",
+        "--workdir",
+        ".work/suite"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 879,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 879,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench all allow",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--all",
+        "--allow-indeterminate",
+        "--workdir",
+        ".work/suite"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 3348,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 3348,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench sweep",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--sweep",
+        "--workdir",
+        ".work/suite"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1599,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1599,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench sweep json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--sweep",
+        "--json",
+        "--workdir",
+        ".work/suite"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 4452,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 4452,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "bench sweep markdown",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--sweep",
+        "--markdown",
+        "--workdir",
+        ".work/suite"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 67,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 67,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    }
+  ]
+}

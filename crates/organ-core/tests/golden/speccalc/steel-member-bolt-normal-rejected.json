@@ -1,0 +1,79 @@
+{
+  "product": "speccalc",
+  "organ": "steel-member",
+  "organ_version": "0.1.0",
+  "subject": "bolt-normal-rejected.json",
+  "summary": {
+    "blocking": 1,
+    "total": 2,
+    "verdicts": {
+      "ok": 1,
+      "rejected": 1
+    }
+  },
+  "records": [
+    {
+      "id": "bolt.bearing@GB 50017-2017:11.4.1",
+      "item_id": "bolt.bearing",
+      "verdict": "ok",
+      "message": "bolt.bearing：作用 50000 N / 抗力 122000 N = 0.4098",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "11.4.1",
+        "version": "2017",
+        "text": "普通螺栓受剪连接应按抗剪与承压两种承载力分别验算。"
+      },
+      "evidence": {
+        "formula": "普通螺栓承压：N_v / (d × Σt) ≤ f_c^b",
+        "check": "bolt.bearing",
+        "ratio": 0.4098360655737705,
+        "ratio_tol": 0.001,
+        "need_adjust": false,
+        "verdict_rule": "ratio <= 1 + 1e-3 记 ok；否则 rejected（need_adjust 只作提示，不改结论）",
+        "demand": 50000.0,
+        "capacity": 122000.0,
+        "unit": "N",
+        "expression": "N_v / (d × Σt × f_c^b)",
+        "d": 20.0,
+        "t_sum": 20.0,
+        "N_v": 50000.0,
+        "limit_key": "f_c_b",
+        "limit_value": 305.0,
+        "module": "bolt_normal",
+        "case_id": "SMOKE-BOLT-REJ"
+      }
+    },
+    {
+      "id": "bolt.shear@GB 50017-2017:11.4.1",
+      "item_id": "bolt.shear",
+      "verdict": "rejected",
+      "message": "bolt.shear：作用 50000 N / 抗力 43982.2972 N = 1.1368",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "11.4.1",
+        "version": "2017",
+        "text": "普通螺栓受剪连接应按抗剪与承压两种承载力分别验算。"
+      },
+      "evidence": {
+        "formula": "普通螺栓抗剪：N_v / A_s ≤ f_v^b",
+        "check": "bolt.shear",
+        "ratio": 1.1368210220849666,
+        "ratio_tol": 0.001,
+        "need_adjust": true,
+        "verdict_rule": "ratio <= 1 + 1e-3 记 ok；否则 rejected（need_adjust 只作提示，不改结论）",
+        "demand": 50000.0,
+        "capacity": 43982.29715025711,
+        "unit": "N",
+        "expression": "N_v / (A_s × f_v^b)，N_v = V / n，A_s = π d² / 4",
+        "d": 20.0,
+        "bolt_count": 4.0,
+        "A_s": 314.159265,
+        "N_v": 50000.0,
+        "limit_key": "f_v_b",
+        "limit_value": 140.0,
+        "module": "bolt_normal",
+        "case_id": "SMOKE-BOLT-REJ"
+      }
+    }
+  ]
+}

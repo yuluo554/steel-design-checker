@@ -1,0 +1,141 @@
+{
+  "product": "clauseproof",
+  "organ": "labor-entitlement",
+  "organ_version": "2026-10-13",
+  "subject": "case-readme.json",
+  "summary": {
+    "blocking": 0,
+    "total": 4,
+    "verdicts": {
+      "pass": 4,
+      "fail": 0,
+      "not_applicable": 0
+    }
+  },
+  "records": [
+    {
+      "id": "labor.annual_leave@ALR-3",
+      "rule_id": "labor.annual_leave",
+      "verdict": "pass",
+      "message": "未休年休假折算：应休 5 天，未休 0 天，另付 0.00 元",
+      "basis_ref": {
+        "clause_id": "ALR-3",
+        "path": "职工带薪年休假条例 / 第三条",
+        "version": "2026-10-13",
+        "quote": "年休假天数分档：职工累计工作已满 1 年不满 10 年的，年休假 5 天；已满 10 年不满 20 年的，年休假 10 天；已满 20 年的，年休假 15 天；国家法定休假日、休息日不计入年休假的假期"
+      },
+      "evidence": {
+        "module": "annual_leave",
+        "basis_ids": [
+          "ALR-3",
+          "ALR-5",
+          "MOHRSS-ORDER-1-ART10",
+          "MOHRSS-ORDER-1-ART11",
+          "MOHRSS-ORDER-1-ART12"
+        ],
+        "entitlement_days": "5",
+        "prorated_days": "2.479452054794520547945205480",
+        "taken_days": "2",
+        "unused_days": "0",
+        "daily_wage": "559.0038314176245210727969347",
+        "additional_due": "0.00",
+        "amount": "0.00",
+        "steps": [
+          "年度应休天数（按累计工作年限分档）：5 天",
+          "当年度已过日历天数：181 天 → 折算应休 2.479452 天",
+          "扣除当年度已安排 2 天后，应休未休天数（向下取整）= 0 天",
+          "日工资 = 月平均应得工资 12158.33 元 ÷ 月计薪天数 = 559.0038314176245210727969347 元",
+          "未休年休假工资报酬（另付部分）= 日工资 × 未休天数 ×（未休倍数 − 已付比例）= 0.00 元"
+        ]
+      }
+    },
+    {
+      "id": "labor.double_wage@LCL-82",
+      "rule_id": "labor.double_wage",
+      "verdict": "pass",
+      "message": "未签书面劳动合同二倍工资：0 个月，差额 0.00 元",
+      "basis_ref": {
+        "clause_id": "LCL-82",
+        "path": "中华人民共和国劳动合同法 / 第八十二条",
+        "version": "2026-10-13",
+        "quote": "未订立书面劳动合同的二倍工资：用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资；二倍工资的差额部分自用工满一个月的次日起算，最长计算至用工满一年的前一日"
+      },
+      "evidence": {
+        "module": "double_wage",
+        "basis_ids": [
+          "LCL-82"
+        ],
+        "signed": true,
+        "months": "0",
+        "total_difference": "0.00",
+        "amount": "0.00",
+        "steps": [
+          "已订立书面劳动合同 → 不产生二倍工资差额"
+        ]
+      }
+    },
+    {
+      "id": "labor.overtime@LL-44",
+      "rule_id": "labor.overtime",
+      "verdict": "pass",
+      "message": "加班费：2 条加班明细，合计 2096.26 元（小时工资基数 69.87547892720306513409961684）",
+      "basis_ref": {
+        "clause_id": "LL-44",
+        "path": "中华人民共和国劳动法 / 第四十四条",
+        "version": "2026-10-13",
+        "quote": "加班工资支付标准（150%/200%/300%）：安排劳动者延长工作时间的，支付不低于工资的百分之一百五十的工资报酬；休息日安排劳动者工作又不能安排补休的，支付不低于工资的百分之二百的工资报酬；法定休假日安排劳动者工作的，支付不低于工资的百分之三百的工资报酬"
+      },
+      "evidence": {
+        "module": "overtime",
+        "basis_ids": [
+          "LL-44",
+          "LL-36"
+        ],
+        "hourly_base": "69.87547892720306513409961684",
+        "min_wage_applied": false,
+        "total": "2096.26",
+        "amount": "2096.26",
+        "steps": [
+          "加班基数：月平均应得工资 = 12158.33 元",
+          "小时工资 = 基数 ÷（月计薪天数 × 日标准工时）= 69.88",
+          "逐条按日历日期类型取倍率：2 条",
+          "加班费合计 = 2096.26"
+        ]
+      }
+    },
+    {
+      "id": "labor.severance@LCL-47",
+      "rule_id": "labor.severance",
+      "verdict": "pass",
+      "message": "经济补偿/赔偿金：口径 N，工作年限 6.5 年，金额 79029.17 元",
+      "basis_ref": {
+        "clause_id": "LCL-47",
+        "path": "中华人民共和国劳动合同法 / 第四十七条",
+        "version": "2026-10-13",
+        "quote": "经济补偿的计算标准（三倍封顶与十二年上限）：经济补偿按劳动者在本单位工作的年限，每满一年支付一个月工资的标准向劳动者支付；六个月以上不满一年的，按一年计算；不满六个月的，向劳动者支付半个月工资的经济补偿；劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，支付年限最高不超过十二年；月工资指劳动者在劳动合同解除或者终止前十二个月的平均工资"
+      },
+      "evidence": {
+        "module": "severance",
+        "basis_ids": [
+          "LCL-46",
+          "LCL-47"
+        ],
+        "formula": "N",
+        "ground": "mutual_agreement",
+        "service_years": "6.5",
+        "years_used": "6.5",
+        "monthly_wage_avg": "12158.33",
+        "basis_wage": "12158.33",
+        "cap_applied": false,
+        "min_wage_applied": false,
+        "amount": "79029.17",
+        "steps": [
+          "口径判定：协商一致解除（第 36 条）→ 应支付经济补偿",
+          "工作年限取整：6.5 年",
+          "月工资口径：解除前 12 个月平均应得工资 = 12158.33",
+          "经济补偿 = 基数 × 年限"
+        ]
+      }
+    }
+  ]
+}

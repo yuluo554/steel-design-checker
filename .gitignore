@@ -38,3 +38,7 @@ Desktop.ini
 
 # 运行产物
 /.tmp_parse/
+
+# Rust 构建产物 / 测试工作目录
+/target/
+/.work/

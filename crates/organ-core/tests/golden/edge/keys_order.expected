@@ -1,0 +1,12 @@
+{
+  "z": 1,
+  "a": 2,
+  "m": 3,
+  "中文键": 4,
+  "": 5,
+  "key with space": 6,
+  "quote\"key": 7,
+  "back\\slash": 8,
+  "line\nbreak": 9,
+  "tab\tkey": 10
+}

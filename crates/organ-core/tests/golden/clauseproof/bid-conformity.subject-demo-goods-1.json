@@ -1,0 +1,105 @@
+{
+  "product": "clauseproof",
+  "organ": "bid-conformity",
+  "organ_version": "0.6.0",
+  "subject": "subject-demo-goods-1.json",
+  "summary": {
+    "blocking": 4,
+    "total": 4,
+    "verdicts": {
+      "pass": 0,
+      "fail": 4,
+      "not_applicable": 0
+    }
+  },
+  "records": [
+    {
+      "id": "CHK-DT-02#1@87-order:第三十九条",
+      "rule_id": "CHK-DT-02#1",
+      "verdict": "fail",
+      "message": "开标时间 2026-10-19 09:00 早于投标文件递交截止时间 2026-10-19 09:30",
+      "basis_ref": {
+        "clause_id": "87-order:第三十九条",
+        "path": "《政府采购货物和服务招标投标管理办法》 / 第三十九条",
+        "version": "2026-10-05",
+        "quote": "开标应当在招标文件确定的提交投标文件截止时间的同一时间进行。开标地点应当为招标文件中预先确定的地点。采购人或者采购代理机构应当对开标、评标现场活动进行全程录音录像。录音录像应当清晰可辨，音像资料作为采购文件一并存档。"
+      },
+      "evidence": {
+        "check_id": "CHK-DT-02",
+        "status": "不符合",
+        "risk_level": "mid",
+        "basis": [
+          "《政府采购货物和服务招标投标管理办法》第三十九条"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "id": "CHK-RJ-04#1@impl-reg:第五十一条",
+      "rule_id": "CHK-RJ-04#1",
+      "verdict": "fail",
+      "message": "★条款不满足或未响应，命中否决条款R4（★号条款不满足或者未响应的，其投标无效。）",
+      "basis_ref": {
+        "clause_id": "impl-reg:第五十一条",
+        "path": "《招标投标法实施条例》 / 第五十一条",
+        "version": "2026-10-05",
+        "quote": "有下列情形之一的，评标委员会应当否决其投标：（一）投标文件未经投标单位盖章和单位负责人签字；（二）投标联合体没有提交共同投标协议；（三）投标人不符合国家或者招标文件规定的资格条件；（四）同一投标人提交两个以上不同的投标文件或者投标报价，但招标文件要求提交备选投标的除外；（五）投标报价低于成本或者高于招标文件设定的最高投标限价；（六）投标文件没有对招标文件的实质性要求和条件作出响应；（七）投标人有串通投标、弄虚作假、行贿等违法行为。"
+      },
+      "evidence": {
+        "check_id": "CHK-RJ-04",
+        "status": "不符合",
+        "risk_level": "high",
+        "basis": [
+          "R4",
+          "《招标投标法实施条例》第五十一条"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "id": "CHK-SR-01#1@contract:tender-clause",
+      "rule_id": "CHK-SR-01#1",
+      "verdict": "fail",
+      "message": "★条款S1未响应（所投设备整体质保期不少于36个月）",
+      "basis_ref": {
+        "clause_id": "contract:tender-clause",
+        "path": "数据契约 / 招标文件自设条款",
+        "version": "2026-10-05",
+        "quote": "招标文件自设条款（Q*/S*/R*）：条款 id 指向招标文件原文，本产品条文库不含该类条款"
+      },
+      "evidence": {
+        "check_id": "CHK-SR-01",
+        "status": "不符合",
+        "risk_level": "high",
+        "basis": [
+          "S1"
+        ],
+        "evidence": [
+          {
+            "section": "5.1 实质性要求（星号条款）",
+            "quote": "★ S1：所投设备整体质保期不少于36个月。",
+            "line": 82
+          }
+        ]
+      }
+    },
+    {
+      "id": "review.result@contract:rule-pack",
+      "rule_id": "review.result",
+      "verdict": "fail",
+      "message": "校核完成：非符合结论 3 条（不符合 3 / 待人工确认 0）",
+      "basis_ref": {
+        "clause_id": "contract:rule-pack",
+        "path": "数据契约 / 规则包注册",
+        "version": "2026-10-05",
+        "quote": "规则包 21 条 CHK-* 注册；依据关联必须可解析（法规条号或招标条款 id）"
+      },
+      "evidence": {
+        "findings": 3,
+        "blocking": 3,
+        "manual": 0,
+        "conform": 0
+      }
+    }
+  ]
+}
