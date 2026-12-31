@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "name": "parse batch IR (24 files)",
+      "ok": true,
+      "py_rc": 0,
+      "rs_rc": 0,
+      "files": 24,
+      "diffs": []
+    },
+    {
+      "name": "report.docx",
+      "ok": true,
+      "py_rc": 1,
+      "rs_rc": 1,
+      "rs_rc_repeat": 1,
+      "bytes": 7329,
+      "sha256": "ebfd8dea1195a3f8b5e1e85f34ba6af16573a10bd0c1cae52870b4a45c6b3c1e",
+      "stable": true,
+      "equal": true
+    },
+    {
+      "name": "check.docx",
+      "ok": true,
+      "py_rc": 1,
+      "rs_rc": 1,
+      "rs_rc_repeat": 1,
+      "bytes": 7491,
+      "sha256": "0774fd154ce670d00d500c7fbaaece3354f98d271d9a4b0089b4603bdceab4af",
+      "stable": true,
+      "equal": true
+    },
+    {
+      "name": "checklist.docx",
+      "ok": true,
+      "py_rc": 0,
+      "rs_rc": 0,
+      "rs_rc_repeat": 0,
+      "bytes": 28587,
+      "sha256": "6a38d5355b14064d1aed19bb86aae2c258e7150118bc7a4ddbe74c7a140f6bdd",
+      "stable": true,
+      "equal": true
+    }
+  ],
+  "ok": true,
+  "problems": []
+}

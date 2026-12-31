@@ -1,0 +1,50 @@
+{
+  "product": "speccalc",
+  "organ": "steel-member",
+  "organ_version": "0.1.0",
+  "subject": "fillet-front-ok.json",
+  "summary": {
+    "blocking": 0,
+    "total": 1,
+    "verdicts": {
+      "ok": 1,
+      "rejected": 0
+    }
+  },
+  "records": [
+    {
+      "id": "fillet.front@GB 50017-2017:11.2.2",
+      "item_id": "fillet.front",
+      "verdict": "ok",
+      "message": "fillet.front：作用 400000 N / 抗力 437248 N = 0.9148",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "11.2.2",
+        "version": "2017",
+        "text": "角焊缝的强度应按有效截面计算。"
+      },
+      "evidence": {
+        "formula": "角焊缝正面：N / (h_e × l_w总) ≤ β_f × f_f^w",
+        "check": "fillet.front",
+        "ratio": 0.9148126463700236,
+        "ratio_tol": 0.001,
+        "need_adjust": false,
+        "verdict_rule": "ratio <= 1 + 1e-3 记 ok；否则 rejected（need_adjust 只作提示，不改结论）",
+        "demand": 400000.0,
+        "capacity": 437247.99999999994,
+        "unit": "N",
+        "expression": "N / (β_f × h_e × l_w总 × f_f^w)，h_e = 0.7 × h_f",
+        "h_f": 8.0,
+        "h_e": 5.6,
+        "n_welds": 2.0,
+        "l_w_total": 400.0,
+        "A_e": 2240.0,
+        "beta_f": 1.22,
+        "limit_key": "f_f_w",
+        "limit_value": 160.0,
+        "module": "fillet_weld",
+        "case_id": "SMOKE-FILLET-FRONT-OK"
+      }
+    }
+  ]
+}

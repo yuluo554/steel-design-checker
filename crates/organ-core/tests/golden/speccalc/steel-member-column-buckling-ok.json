@@ -1,0 +1,74 @@
+{
+  "product": "speccalc",
+  "organ": "steel-member",
+  "organ_version": "0.1.0",
+  "subject": "column-buckling-ok.json",
+  "summary": {
+    "blocking": 0,
+    "total": 2,
+    "verdicts": {
+      "ok": 2,
+      "rejected": 0
+    }
+  },
+  "records": [
+    {
+      "id": "column.slenderness@GB 50017-2017:7.2.2",
+      "item_id": "column.slenderness",
+      "verdict": "ok",
+      "message": "长细比 λ = 100／容许 150 = 0.6667（控制轴 y）",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "7.2.2",
+        "version": "2017",
+        "text": "轴心受压构件的长细比不应超过容许值。"
+      },
+      "evidence": {
+        "formula": "长细比：λ = max(l_0x/i_x, l_0y/i_y) ≤ 容许长细比",
+        "check": "column.slenderness",
+        "ratio": 0.6666666666666666,
+        "ratio_tol": 0.001,
+        "need_adjust": false,
+        "verdict_rule": "ratio <= 1 + 1e-3 记 ok；否则 rejected（need_adjust 只作提示，不改结论）",
+        "lambda_x": 75.0,
+        "lambda_y": 100.0,
+        "lambda": 100.0,
+        "limit_key": "lambda_max",
+        "limit_value": 150.0,
+        "expression": "λ = max(l_0x/i_x, l_0y/i_y)",
+        "module": "column_buckling",
+        "case_id": "SMOKE-COLUMN-OK"
+      }
+    },
+    {
+      "id": "column.stability@GB 50017-2017:7.2.1",
+      "item_id": "column.stability",
+      "verdict": "ok",
+      "message": "column.stability：作用 900000 N / 抗力 1143750 N = 0.7869",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "7.2.1",
+        "version": "2017",
+        "text": "轴心受压构件的整体稳定承载力按 N/(φA) 验算。"
+      },
+      "evidence": {
+        "formula": "轴心受压稳定：N / (φ × A) ≤ f",
+        "check": "column.stability",
+        "ratio": 0.7868852459016393,
+        "ratio_tol": 0.001,
+        "need_adjust": false,
+        "verdict_rule": "ratio <= 1 + 1e-3 记 ok；否则 rejected（need_adjust 只作提示，不改结论）",
+        "demand": 900000.0,
+        "capacity": 1143750.0,
+        "unit": "N",
+        "expression": "N / (φ × A × f)",
+        "A": 5000.0,
+        "phi": 0.75,
+        "f": 305.0,
+        "lambda": 100.0,
+        "module": "column_buckling",
+        "case_id": "SMOKE-COLUMN-OK"
+      }
+    }
+  ]
+}

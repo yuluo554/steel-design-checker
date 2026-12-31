@@ -1,0 +1,78 @@
+{
+  "product": "speccalc",
+  "organ": "steel-member",
+  "organ_version": "0.1.0",
+  "subject": "float-edges.json",
+  "summary": {
+    "blocking": 0,
+    "total": 2,
+    "verdicts": {
+      "ok": 2,
+      "rejected": 0
+    }
+  },
+  "records": [
+    {
+      "id": "butt.shear@GB 50017-2017:11.2.1",
+      "item_id": "butt.shear",
+      "verdict": "ok",
+      "message": "butt.shear：作用 0.1 N / 抗力 200000 N = 0.0000",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "11.2.1",
+        "version": "2017",
+        "text": "对接焊缝或对接与角接组合焊缝，其正拉强度或抗剪强度应满足设计要求。"
+      },
+      "evidence": {
+        "formula": "对接焊缝抗剪：V / (l_w × t) ≤ f_v^w",
+        "check": "butt.shear",
+        "ratio": 5e-07,
+        "ratio_tol": 0.001,
+        "need_adjust": false,
+        "verdict_rule": "ratio <= 1 + 1e-3 记 ok；否则 rejected（need_adjust 只作提示，不改结论）",
+        "demand": 0.1,
+        "capacity": 200000.0,
+        "unit": "N",
+        "expression": "V / (l_w × t × f_v^w)",
+        "l_w": 199.99999999999997,
+        "t": 10.000000000000002,
+        "A_w": 2000.0,
+        "limit_key": "f_v_w",
+        "limit_value": 100.0,
+        "module": "butt_weld",
+        "case_id": "SMOKE-FLOAT-EDGES"
+      }
+    },
+    {
+      "id": "butt.tension@GB 50017-2017:11.2.1",
+      "item_id": "butt.tension",
+      "verdict": "ok",
+      "message": "butt.tension：作用 350001 N / 抗力 350000 N = 1.0000",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "11.2.1",
+        "version": "2017",
+        "text": "对接焊缝或对接与角接组合焊缝，其正拉强度或抗剪强度应满足设计要求。"
+      },
+      "evidence": {
+        "formula": "对接焊缝抗拉：N / (l_w × t) ≤ f_t^w",
+        "check": "butt.tension",
+        "ratio": 1.0000028571428574,
+        "ratio_tol": 0.001,
+        "need_adjust": true,
+        "verdict_rule": "ratio <= 1 + 1e-3 记 ok；否则 rejected（need_adjust 只作提示，不改结论）",
+        "demand": 350001.00000000006,
+        "capacity": 350000.0,
+        "unit": "N",
+        "expression": "N / (l_w × t × f_t^w)",
+        "l_w": 199.99999999999997,
+        "t": 10.000000000000002,
+        "A_w": 2000.0,
+        "limit_key": "f_t_w",
+        "limit_value": 175.0,
+        "module": "butt_weld",
+        "case_id": "SMOKE-FLOAT-EDGES"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "b": 100.0,
+  "case_id": "CARD-A1",
+  "forces": {
+    "N": 100000.0,
+    "V": 0.0
+  },
+  "groove_form": "全熔透",
+  "has_opening_gap": true,
+  "l_w": 100.0,
+  "module": "butt_weld",
+  "steel_grade": "Q235",
+  "t": 10.0,
+  "thickness_group": "t<=16",
+  "units": {
+    "force": "N",
+    "length": "mm"
+  },
+  "weld_quality_class": "二级",
+  "weld_type": "直缝"
+}

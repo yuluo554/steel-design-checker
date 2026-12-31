@@ -1,0 +1,49 @@
+{
+  "product": "speccalc",
+  "organ": "steel-member",
+  "organ_version": "0.1.0",
+  "subject": "minimal-design-values.json",
+  "summary": {
+    "blocking": 0,
+    "total": 1,
+    "verdicts": {
+      "ok": 1,
+      "rejected": 0
+    }
+  },
+  "records": [
+    {
+      "id": "fillet.side@GB 50017-2017:11.2.2",
+      "item_id": "fillet.side",
+      "verdict": "ok",
+      "message": "fillet.side：作用 100000 N / 抗力 161280 N = 0.6200",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "11.2.2",
+        "version": "2017",
+        "text": "角焊缝的强度应按有效截面计算。"
+      },
+      "evidence": {
+        "formula": "角焊缝侧面：N / (h_e × l_w总) ≤ f_f^w",
+        "check": "fillet.side",
+        "ratio": 0.6200396825396827,
+        "ratio_tol": 0.001,
+        "need_adjust": false,
+        "verdict_rule": "ratio <= 1 + 1e-3 记 ok；否则 rejected（need_adjust 只作提示，不改结论）",
+        "demand": 100000.0,
+        "capacity": 161279.99999999997,
+        "unit": "N",
+        "expression": "N / (h_e × l_w总 × f_f^w)，h_e = 0.7 × h_f",
+        "h_f": 6.0,
+        "h_e": 4.2,
+        "n_welds": 2.0,
+        "l_w_total": 240.0,
+        "A_e": 1008.0,
+        "limit_key": "f_f_w",
+        "limit_value": 160.0,
+        "module": "fillet_weld",
+        "case_id": "SMOKE-MINIMAL-DV"
+      }
+    }
+  ]
+}

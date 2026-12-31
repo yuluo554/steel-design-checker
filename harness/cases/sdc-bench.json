@@ -1,0 +1,183 @@
+{
+  "product": "steel-design-checker",
+  "description": "steel-design-checker benchmark: legacy Python vs Rust single binary (cold / inproc)",
+  "workspace": "../..",
+  "legacy_repos": "../../.work/oracle",
+  "spawn_floor": "../reference/spawn_floors.json",
+  "cold_n": 10,
+  "inproc_n": 40,
+  "impls": {
+    "python": {
+      "cwd": "{workspace}",
+      "cmd": [
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "sdc"
+      ],
+      "env": {
+        "PYTHONPATH": "{legacy_repos}/sdc/src",
+        "PYTHONUTF8": "1"
+      },
+      "tokens": {
+        "data": "{workspace}/data",
+        "wd": "{workspace}/.work/bench-py",
+        "ir": "{workspace}/.work/ir",
+        "fix": "{workspace}/fixtures/kb",
+        "cards": "{workspace}/harness/cases/cards"
+      },
+      "module": "sdc.cli"
+    },
+    "rust": {
+      "cwd": "{workspace}",
+      "cmd": [
+        "{workspace}/target/release/sdc{exe_ext}"
+      ],
+      "env": {},
+      "tokens": {
+        "data": "{workspace}/data",
+        "wd": "{workspace}/.work/bench-rs",
+        "ir": "{workspace}/.work/ir",
+        "fix": "{workspace}/fixtures/kb",
+        "cards": "{workspace}/harness/cases/cards"
+      },
+      "inproc_exe": "{workspace}/target/release/examples/inproc_bench{exe_ext}"
+    }
+  },
+  "cases": [
+    {
+      "id": "selfcheck --json",
+      "args": [
+        "--data-dir",
+        "{data}",
+        "selfcheck",
+        "--json"
+      ],
+      "cold_n": 10,
+      "inproc_n": 40
+    },
+    {
+      "id": "run A2 fillet-weld (repo data, blocked)",
+      "args": [
+        "--data-dir",
+        "{data}",
+        "run",
+        "--module",
+        "fillet_weld",
+        "--case",
+        "{data}/examples/A2-fillet-weld.json"
+      ],
+      "cold_n": 10,
+      "inproc_n": 40
+    },
+    {
+      "id": "run A5 column-buckling (repo data, blocked)",
+      "args": [
+        "--data-dir",
+        "{data}",
+        "run",
+        "--case",
+        "{data}/examples/A5-column-buckling.json",
+        "--json"
+      ],
+      "cold_n": 10,
+      "inproc_n": 40
+    },
+    {
+      "id": "run A2 fillet-weld (verified fixture, numeric ratio)",
+      "args": [
+        "--data-dir",
+        "{fix}",
+        "run",
+        "--case",
+        "{cards}/ok_fillet_weld.json",
+        "--json"
+      ],
+      "cold_n": 10,
+      "inproc_n": 40
+    },
+    {
+      "id": "run A5 column-buckling (verified fixture, numeric ratio)",
+      "args": [
+        "--data-dir",
+        "{fix}",
+        "run",
+        "--case",
+        "{cards}/ok_column_buckling.json",
+        "--json"
+      ],
+      "cold_n": 10,
+      "inproc_n": 40
+    },
+    {
+      "id": "parse single docx -> IR",
+      "args": [
+        "--data-dir",
+        "{data}",
+        "parse",
+        "--doc",
+        "{data}/synth/docx/SYNTH-0013.docx",
+        "--out",
+        "{wd}/single.ir.json"
+      ],
+      "cold_n": 10,
+      "inproc_n": 40
+    },
+    {
+      "id": "bench --parse (24 IR)",
+      "args": [
+        "--data-dir",
+        "{data}",
+        "bench",
+        "--parse",
+        "--ir-dir",
+        "{ir}",
+        "--json"
+      ],
+      "cold_n": 5,
+      "inproc_n": 10
+    },
+    {
+      "id": "bench --audit (24 IR)",
+      "args": [
+        "--data-dir",
+        "{data}",
+        "bench",
+        "--audit",
+        "--ir-dir",
+        "{ir}",
+        "--json"
+      ],
+      "cold_n": 5,
+      "inproc_n": 10
+    },
+    {
+      "id": "bench --all --markdown",
+      "args": [
+        "--data-dir",
+        "{data}",
+        "bench",
+        "--all",
+        "--markdown",
+        "--workdir",
+        "{wd}/suite"
+      ],
+      "cold_n": 5,
+      "inproc_n": 5
+    },
+    {
+      "id": "bench --sweep",
+      "args": [
+        "--data-dir",
+        "{data}",
+        "bench",
+        "--sweep",
+        "--workdir",
+        "{wd}/suite"
+      ],
+      "cold_n": 5,
+      "inproc_n": 5
+    }
+  ]
+}

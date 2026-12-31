@@ -1,0 +1,19 @@
+[package]
+name = "sdc-gui"
+description = "Native egui/eframe GUI for steel-design-checker (five tabs, Chinese fonts from system)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "sdc-gui"
+path = "src/main.rs"
+
+[dependencies]
+organ-core = { path = "../organ-core" }
+sdc-core = { path = "../sdc-core" }
+eframe = { version = "0.32", default-features = false, features = ["glow", "default_fonts", "x11"] }
+egui = "0.32"
+png = "0.17"
+sha2 = "0.10"

@@ -1,0 +1,18 @@
+[package]
+name = "sdc-core"
+description = "Rust core engine for steel-design-checker: KB schema/gating, expression evaluator, units, tables, parsing, rule engine, checklist, docx reports, benchmarks."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+organ-core = { path = "../organ-core" }
+fancy-regex = "0.14"
+regex = "1"
+flate2 = "1.1"
+sha2 = "0.10"
+encoding_rs = "0.8"
+
+[dev-dependencies]
+encoding_rs = "0.8"

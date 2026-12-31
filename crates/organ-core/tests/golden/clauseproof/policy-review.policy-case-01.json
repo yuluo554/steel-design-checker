@@ -1,0 +1,129 @@
+{
+  "product": "clauseproof",
+  "organ": "policy-review",
+  "organ_version": "2026-10-18",
+  "subject": "policy-case-01.json",
+  "summary": {
+    "blocking": 3,
+    "total": 5,
+    "verdicts": {
+      "pass": 2,
+      "fail": 3,
+      "not_applicable": 0
+    }
+  },
+  "records": [
+    {
+      "id": "policy.finding:c-507cea092a77-0005:P01@PIPL-23",
+      "rule_id": "policy.finding:c-507cea092a77-0005:P01",
+      "verdict": "fail",
+      "message": "高级发现：数据共享给第三方——我们可能向第三方合作伙伴共享您的设备信息用于服务优化。（原文 81-108）",
+      "basis_ref": {
+        "clause_id": "PIPL-23",
+        "path": "中华人民共和国个人信息保护法 / 第23条",
+        "version": "2026-10-18",
+        "quote": "第二十三条 个人信息处理者向其他个人信息处理者提供其处理的个人信息的，应当向个人告知接收方的名称或者姓名、联系方式、处理目的、处理方式和个人信息的种类，并取得个人的单独同意。接收方应当在上述处理目的、处理方式和个人信息的种类等范围内处理个人信息。接收方变更原先的处理目的、处理方式的，应当依照本法规定重新取得个人同意。"
+      },
+      "evidence": {
+        "clause_id": "c-507cea092a77-0005",
+        "pattern_id": "P01",
+        "level": "high",
+        "char_start": 81,
+        "char_end": 108,
+        "excerpt": "我们可能向第三方合作伙伴共享您的设备信息用于服务优化。",
+        "explanation": "你的个人信息可能被提供给第三方，接收方、用途与后续流转由对方掌握，你对信息的控制力会明显下降。",
+        "suggestion": "要求逐项列明接收方名称、共享目的、信息种类与保存期限，并把共享建立在你的单独同意之上，同时提供撤回与退出渠道。",
+        "anchor_ids": [
+          "PIPL-23",
+          "APP-节5"
+        ]
+      }
+    },
+    {
+      "id": "policy.finding:c-507cea092a77-0007:P05@PIPL-28",
+      "rule_id": "policy.finding:c-507cea092a77-0007:P05",
+      "verdict": "fail",
+      "message": "高级发现：敏感个人信息——为完成身份核验，我们会收集您的人脸识别特征。（原文 118-140）",
+      "basis_ref": {
+        "clause_id": "PIPL-28",
+        "path": "中华人民共和国个人信息保护法 / 第28条",
+        "version": "2026-10-18",
+        "quote": "第二十八条 敏感个人信息是一旦泄露或者非法使用，容易导致自然人的人格尊严受到侵害或者人身、财产安全受到危害的个人信息，包括生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等信息，以及不满十四周岁未成年人的个人信息。\n只有在具有特定的目的和充分的必要性，并采取严格保护措施的情形下，个人信息处理者方可处理敏感个人信息。"
+      },
+      "evidence": {
+        "clause_id": "c-507cea092a77-0007",
+        "pattern_id": "P05",
+        "level": "high",
+        "char_start": 118,
+        "char_end": 140,
+        "excerpt": "为完成身份核验，我们会收集您的人脸识别特征。",
+        "explanation": "涉及人脸、生物识别、医疗健康等敏感信息，一旦泄露对你有较高风险，处理条件应更严格。",
+        "suggestion": "要求说明处理的必要性、单独同意的方式与保存期限，并提供拒绝或撤回后不影响基本服务的替代方案。",
+        "anchor_ids": [
+          "PIPL-28",
+          "PIPL-29"
+        ]
+      }
+    },
+    {
+      "id": "policy.rules@contract.rules",
+      "rule_id": "policy.rules",
+      "verdict": "pass",
+      "message": "规则库 0.1.0：10 类模式 / 5 部依据 / 165 条锚点（硬锚点 165 / 待核 0）；生成日 2026-10-18",
+      "basis_ref": {
+        "clause_id": "contract.rules",
+        "path": "数据契约 / 规则库纪律",
+        "version": "2026-10-18",
+        "quote": "规则包 manifest 登记每个数据文件的 bytes / sha256；模式必须声明 severity_base / needs_semantic / trigger_features / negation / neutralizers / escalation / 硬锚点 / 背景锚点 / evidence_date / version；坏正则或无法解析的锚点即规则包不可用。"
+      },
+      "evidence": {
+        "ruleset_version": "0.1.0",
+        "generated_on": "2026-10-18",
+        "patterns": 10,
+        "statutes": 5,
+        "anchors": 165,
+        "hard_anchors": 165,
+        "pending_anchors": 0
+      }
+    },
+    {
+      "id": "policy.split@contract.split",
+      "rule_id": "policy.split",
+      "verdict": "pass",
+      "message": "条款切分：11 条（字符 204；heading=6、paragraph=5）",
+      "basis_ref": {
+        "clause_id": "contract.split",
+        "path": "数据契约 / 条款切分",
+        "version": "2026-10-18",
+        "quote": "文本切成条款记录（char_start/char_end 原文绝对偏移、kind、heading_path）；raw_text 必须与原文切片逐字节一致；标题只作结构信息，不参与匹配。"
+      },
+      "evidence": {
+        "sha256": "507cea092a77385cee3e9d01f98b7f77d87f46a219336e6320b6e56abb99f4ff",
+        "char_count": 204,
+        "clause_count": 11,
+        "kinds": {
+          "heading": 6,
+          "paragraph": 5
+        }
+      }
+    },
+    {
+      "id": "policy.summary@contract.summary",
+      "rule_id": "policy.summary",
+      "verdict": "fail",
+      "message": "三级发现：高 2 / 中 0 / 提示 0（共 2 条；切分 11 条条款）；存在高级发现（阻断）",
+      "basis_ref": {
+        "clause_id": "contract.summary",
+        "path": "数据契约 / 汇总语义",
+        "version": "2026-10-18",
+        "quote": "任一 high → 阻断（退出码 1）；只有 medium/notice → 无阻断（退出码 0）；提示与中风险不冒充高级发现，也不被吞掉。"
+      },
+      "evidence": {
+        "high": 2,
+        "medium": 0,
+        "notice": 0,
+        "total": 2
+      }
+    }
+  ]
+}

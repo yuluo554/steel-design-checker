@@ -1,0 +1,854 @@
+{
+  "product": "clauseproof",
+  "organ": "food-label",
+  "organ_version": "0.1.0",
+  "subject": "label-sample.json",
+  "summary": {
+    "blocking": 6,
+    "total": 36,
+    "verdicts": {
+      "pass": 30,
+      "fail": 6,
+      "not_applicable": 0
+    }
+  },
+  "records": [
+    {
+      "id": "label.dual_diff@contract:dual-rulesets",
+      "rule_id": "label.dual_diff",
+      "verdict": "pass",
+      "message": "双标尺对照：gb7718-2011 → gb7718-2025；新增不合规 2 项（MAND-EXPIRY-01、SALT-NOTICE-01）；消除不合规 0 项（无）",
+      "basis_ref": {
+        "clause_id": "contract:dual-rulesets",
+        "path": "数据契约 / 双标尺规则集",
+        "version": "2026-10-04",
+        "quote": "双标尺：GB 7718-2011（现行，21 条）与 GB 7718-2025（过渡期，26 条）跑同一标签；规则逐条挂标准号+条款号+条文块出处（status=已核对）"
+      },
+      "evidence": {
+        "baseline": "gb7718-2011",
+        "target": "gb7718-2025",
+        "new_fails": [
+          "MAND-EXPIRY-01",
+          "SALT-NOTICE-01"
+        ],
+        "resolved_fails": []
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:CLAIM-FUNC-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:CLAIM-FUNC-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 未检出声称用语，无需核验。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "CLAIM-FUNC-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "3.6（不应标注或暗示预防、治疗疾病作用）",
+        "quote_ref": "gb7718-2011.json#3.6",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "不得标示疾病预防、治疗功能；营养成分功能声称仅可使用 GB 28050-2011 附录D 标准用语（D.2–D.24）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:CLAIM-THRESH-01@numeric:claim-threshold",
+      "rule_id": "label.finding:gb7718-2011:CLAIM-THRESH-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 未检出营养声称，无需阈值核验。",
+      "basis_ref": {
+        "clause_id": "numeric:claim-threshold",
+        "path": "数值口径 / 声称阈值",
+        "version": "2026-10-04",
+        "quote": "声称阈值（两版表C.1）：无糖 ≤0.5g/100g(mL)、低糖 ≤5、低钠 ≤120mg；营养成分表缺该行或按份标示时无法复算 → 待人工确认"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "CLAIM-THRESH-01",
+        "level": "合规",
+        "standard": "GB 28050-2011",
+        "clause": "附录C 表C.1（含量声称要求和条件）",
+        "quote_ref": "gb28050-2011.json#C.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "声称应满足表C.1 含量要求：无糖 ≤0.5g/100g(mL)、低糖 ≤5g/100g(mL)、低钠 ≤120mg/100g(mL)；阈值表见 rules/nutrient_reference.json。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:FMT-DATE-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:FMT-DATE-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 标示格式规范：『2026年09月20日』。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "FMT-DATE-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.7.3 + 附录C C.3",
+        "quote_ref": "gb7718-2011.json#4.1.7.3",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应按年、月、日的顺序标示日期，月、日应标示2位数字；推荐采用『YYYY年MM月DD日』形式。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-ADDRESS-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-ADDRESS-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：生产者地址）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-ADDRESS-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.6.1",
+        "quote_ref": "gb7718-2011.json#4.1.6.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应标注依法登记注册的生产者地址。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-CONTACT-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-CONTACT-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：联系方式）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-CONTACT-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.6.2",
+        "quote_ref": "gb7718-2011.json#4.1.6.2",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "联系方式应标示电话、传真、网络联系方式等至少一项，或与地址一并标示的邮政地址。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-DATE-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-DATE-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：生产日期）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-DATE-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.7.1",
+        "quote_ref": "gb7718-2011.json#4.1.7.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应清晰标示预包装食品的生产日期（或包装日期、灌装日期）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-ING-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-ING-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：配料表）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-ING-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.1 / 4.1.3.1.1",
+        "quote_ref": "gb7718-2011.json#4.1.3.1.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应标示配料表，并以『配料』或『配料表』为引导词。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-NAME-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-NAME-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：食品名称）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-NAME-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.1 / 4.1.2.1",
+        "quote_ref": "gb7718-2011.json#4.1.2.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应在食品标签的醒目位置，清晰地标示反映食品真实属性的专用名称。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-NET-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-NET-01",
+      "verdict": "fail",
+      "message": "不合规 [gb7718-2011] 未检出『强制标示：净含量与规格』对应的标示内容（参数 net_content）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-NET-01",
+        "level": "不合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.1 / 4.1.5.1",
+        "quote_ref": "gb7718-2011.json#4.1.5.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "净含量的标示应由净含量、数字和法定计量单位组成（标示形式参见附录C）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-PRODUCER-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-PRODUCER-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：生产者名称）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-PRODUCER-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.6.1",
+        "quote_ref": "gb7718-2011.json#4.1.6.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应当标注生产者的名称、地址和联系方式（依法登记注册、能承担安全质量责任者）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-SC-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-SC-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：食品生产许可证编号）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-SC-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.9",
+        "quote_ref": "gb7718-2011.json#4.1.9",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "预包装食品标签应标示食品生产许可证编号，标示形式按照相关规定执行。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-SHELF-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-SHELF-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：保质期（豁免情形除外））。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-SHELF-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.7.1 / 4.3.1（豁免）",
+        "quote_ref": "gb7718-2011.json#4.3.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应清晰标示保质期；酒精度≥10%vol 饮料酒、食醋、食用盐、固态食糖类、味精可免除（酒类豁免以度数为准，转人工）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-STD-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-STD-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：产品标准代号）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-STD-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.10",
+        "quote_ref": "gb7718-2011.json#4.1.10",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "在国内生产并在国内销售的预包装食品（不包括进口）应标示产品所执行的标准代号和顺序号。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:MAND-STORAGE-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:MAND-STORAGE-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2011] 已标示（强制标示：贮存条件）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "MAND-STORAGE-01",
+        "level": "合规",
+        "standard": "GB 7718-2011",
+        "clause": "4.1.8",
+        "quote_ref": "gb7718-2011.json#4.1.8",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "预包装食品标签应标示贮存条件（标示形式参见附录C）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2011:NUTR-TABLE-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2011:NUTR-TABLE-01",
+      "verdict": "fail",
+      "message": "不合规 [gb7718-2011] 未检出『强制标示：营养成分表（能量与核心营养素）』对应的标示内容（参数 nutrition_table）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2011",
+        "rule_id": "NUTR-TABLE-01",
+        "level": "不合规",
+        "standard": "GB 28050-2011",
+        "clause": "4.1（豁免见 §7）",
+        "quote_ref": "gb28050-2011.json#4.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "所有预包装食品营养标签强制标示能量和核心营养素（蛋白质、脂肪、碳水化合物、钠）的含量值及其占 NRV 百分比；豁免情形（§7）请人工判断。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:ALLERGEN-01@numeric:allergen",
+      "rule_id": "label.finding:gb7718-2025:ALLERGEN-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示致敏物质提示信息（§4.12 / 附录D）。",
+      "basis_ref": {
+        "clause_id": "numeric:allergen",
+        "path": "数据契约 / 致敏物质提示",
+        "version": "2026-10-04",
+        "quote": "致敏物质提示（GB 7718-2025 §4.12 八类）：确定性近似——只检索配料表；提示行在位 → 通过；含八类关键词而提示缺失 → 不合规；深加工/单一配料豁免无法自动判定，advice 注明人工复核"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "ALLERGEN-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.12.1（八类致敏物质）",
+        "quote_ref": "gb7718-2025.json#4.12.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "配料含八类致敏物质（含麸质的谷物/甲壳纲/鱼/蛋/花生/大豆/乳/坚果）时应标示致敏物质提示信息（标示形式见附录D）；D.4 深加工配料与 D.5 单一配料等豁免情形请人工复核。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:CLAIM-FUNC-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:CLAIM-FUNC-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 未检出声称用语，无需核验。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "CLAIM-FUNC-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "3.5（不得明示或暗示预防、治疗疾病作用）",
+        "quote_ref": "gb7718-2025.json#3.5",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "不得明示或暗示食品具有预防、治疗疾病作用；营养成分作用声称仅可使用 GB 28050-2025 附录D 标准用语（D.1–D.28）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:CLAIM-THRESH-01@numeric:claim-threshold",
+      "rule_id": "label.finding:gb7718-2025:CLAIM-THRESH-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 未检出营养声称，无需阈值核验。",
+      "basis_ref": {
+        "clause_id": "numeric:claim-threshold",
+        "path": "数值口径 / 声称阈值",
+        "version": "2026-10-04",
+        "quote": "声称阈值（两版表C.1）：无糖 ≤0.5g/100g(mL)、低糖 ≤5、低钠 ≤120mg；营养成分表缺该行或按份标示时无法复算 → 待人工确认"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "CLAIM-THRESH-01",
+        "level": "合规",
+        "standard": "GB 28050-2025",
+        "clause": "附录C 表C.1（含量声称的要求和限制性条件）",
+        "quote_ref": "gb28050-2025.json#C.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "声称应满足表C.1 含量要求：无糖 ≤0.5g/100g(mL)、低糖 ≤5g/100g(mL)、低钠 ≤120mg/100g(mL)；阈值表见 rules/nutrient_reference.json。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:CLAIM-ZEROADD-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:CLAIM-ZEROADD-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 未检出声称用语，无需核验。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "CLAIM-ZEROADD-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.4.2.2 + 附录A A.5.3（同义语）",
+        "quote_ref": "gb7718-2025.json#4.4.2.2",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "不得使用『不添加』『不使用』及其同义语（未添加/零添加/无添加/未使用等，见 A.5.3）；2011 版无此限制（双标尺差异项）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:FMT-DATE-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:FMT-DATE-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 标示格式规范：『2026年09月20日』。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "FMT-DATE-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.7.1 + 附录A A.2",
+        "quote_ref": "gb7718-2025.json#4.7.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应按照年、月、日的顺序清晰标示生产日期（标示形式见 A.2）；推荐『YYYY年MM月DD日』。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-ADDRESS-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-ADDRESS-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：生产者地址）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-ADDRESS-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.6",
+        "quote_ref": "gb7718-2025.json#4.6",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应标示生产者、经营者的地址。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-CONTACT-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-CONTACT-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：联系方式）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-CONTACT-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.6",
+        "quote_ref": "gb7718-2025.json#4.6",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应标示生产者、经营者的联系方式。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-DATE-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-DATE-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：生产日期）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-DATE-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.7.1",
+        "quote_ref": "gb7718-2025.json#4.7.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应按照年、月、日的顺序清晰标示预包装食品的生产日期。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-EXPIRY-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-EXPIRY-01",
+      "verdict": "fail",
+      "message": "不合规 [gb7718-2025] 未检出『强制标示：保质期到期日（新版要求，豁免情形除外）』对应的标示内容（参数 expiry_date），且不属于可豁免情形。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-EXPIRY-01",
+        "level": "不合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.7.1 / 10.1（豁免）",
+        "quote_ref": "gb7718-2025.json#10.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "新版要求标示保质期到期日；在标示了生产日期的前提下，葡萄酒及酒精度≥10%vol 酒类、食醋、食用盐、固态食糖类、味精可豁免（酒类以度数为准，转人工）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-ING-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-ING-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：配料表）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-ING-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.3.1",
+        "quote_ref": "gb7718-2025.json#4.3.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "预包装食品（包括单一配料食品）标签上应标示配料表，配料表应标示引导词。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-NAME-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-NAME-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：食品名称）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-NAME-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.2.1",
+        "quote_ref": "gb7718-2025.json#4.2.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应在食品标签的醒目位置标示反映食品真实属性的名称（属性名称）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-NET-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-NET-01",
+      "verdict": "fail",
+      "message": "不合规 [gb7718-2025] 未检出『强制标示：净含量和规格』对应的标示内容（参数 net_content）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-NET-01",
+        "level": "不合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1（以计量方式销售的除外）",
+        "quote_ref": "gb7718-2025.json#4.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "净含量和规格属强制标示内容（以计量方式销售的除外），并应与食品名称在同一展示版面（§4.5）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-PRODUCER-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-PRODUCER-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：生产者名称）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-PRODUCER-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.6",
+        "quote_ref": "gb7718-2025.json#4.6",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应按法律、法规和国务院食品安全监督管理部门的要求标示生产者、经营者的名称。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-SC-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-SC-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：食品生产许可证编号）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-SC-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.9（进口食品除外，§8.7）",
+        "quote_ref": "gb7718-2025.json#4.9",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "食品生产许可证编号标示应按照相关规定执行（进口预包装食品可不标示，见 §8.7）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-SHELF-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-SHELF-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：保质期（豁免情形除外））。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-SHELF-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.7.1 / 10.1（豁免）",
+        "quote_ref": "gb7718-2025.json#10.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "应标示保质期；在标示了生产日期的前提下，葡萄酒及酒精度≥10%vol 酒类、食醋、食用盐、固态食糖类、味精可豁免。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-STD-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-STD-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：产品标准代号）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-STD-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.10（进口食品除外，§8.7）",
+        "quote_ref": "gb7718-2025.json#4.10",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "在国内生产并在国内销售的预包装食品应标示产品所执行的标准代号和顺序号。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:MAND-STORAGE-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:MAND-STORAGE-01",
+      "verdict": "pass",
+      "message": "合规 [gb7718-2025] 已标示（强制标示：贮存条件）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "MAND-STORAGE-01",
+        "level": "合规",
+        "standard": "GB 7718-2025",
+        "clause": "4.1 / 4.8",
+        "quote_ref": "gb7718-2025.json#4.8",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "预包装食品标签上应标示贮存条件（标示形式见附录A A.3）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:NUTR-TABLE-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:NUTR-TABLE-01",
+      "verdict": "fail",
+      "message": "不合规 [gb7718-2025] 未检出『强制标示：营养标签（能量+6 营养素成分表）』对应的标示内容（参数 nutrition_table）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "NUTR-TABLE-01",
+        "level": "不合规",
+        "standard": "GB 28050-2025",
+        "clause": "3.1 / 4.1（豁免见 §7）",
+        "quote_ref": "gb28050-2025.json#3.1",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "预包装食品应标示营养标签；强制标示能量、蛋白质、脂肪、饱和脂肪、碳水化合物、糖和钠的含量及其占 NRV 百分比（豁免情形 §7 请人工判断）。"
+      }
+    },
+    {
+      "id": "label.finding:gb7718-2025:SALT-NOTICE-01@contract:three-levels",
+      "rule_id": "label.finding:gb7718-2025:SALT-NOTICE-01",
+      "verdict": "fail",
+      "message": "不合规 [gb7718-2025] 未检出『强制标示：盐油糖提示语（2025 新增）』对应的标示内容（参数 salt_oil_sugar_notice）。",
+      "basis_ref": {
+        "clause_id": "contract:three-levels",
+        "path": "数据契约 / 三级判定",
+        "version": "2026-10-04",
+        "quote": "三级判定：合规 / 不合规 / 待人工确认；「标示行存在但解析失败」转待人工确认而非误判不合规；「没查到问题」与「没检查过」可区分"
+      },
+      "evidence": {
+        "ruleset_id": "gb7718-2025",
+        "rule_id": "SALT-NOTICE-01",
+        "level": "不合规",
+        "standard": "GB 28050-2025",
+        "clause": "4.5",
+        "quote_ref": "gb28050-2025.json#4.5",
+        "basis_status": "已核对",
+        "flagged_pending_basis": false,
+        "advice": "预包装食品应在营养成分表下方标示『儿童青少年应避免过量摄入盐油糖』。"
+      }
+    },
+    {
+      "id": "label.result@contract:stats",
+      "rule_id": "label.result",
+      "verdict": "pass",
+      "message": "双标尺审查完成：不合规 6 条 / 待人工确认 0 条；gb7718-2011 checked=15 skipped=2 not_run=4；gb7718-2025 checked=19 skipped=2 not_run=5",
+      "basis_ref": {
+        "clause_id": "contract:stats",
+        "path": "数据契约 / 统计口径",
+        "version": "2026-10-04",
+        "quote": "统计口径：pass + fail + manual == checked == len(findings)；skipped 为门控未命中跳过数；not_run 为前置缺失未执行数（不产生结论）"
+      },
+      "evidence": {
+        "stats": {
+          "gb7718-2011": {
+            "checked": 15,
+            "skipped": 2,
+            "not_run": 4,
+            "pass": 13,
+            "fail": 2,
+            "manual": 0
+          },
+          "gb7718-2025": {
+            "checked": 19,
+            "skipped": 2,
+            "not_run": 5,
+            "pass": 15,
+            "fail": 4,
+            "manual": 0
+          }
+        },
+        "fail": 6,
+        "manual": 0
+      }
+    }
+  ]
+}

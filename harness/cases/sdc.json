@@ -1,0 +1,956 @@
+{
+  "product": "steel-design-checker",
+  "description": "Python legacy CLI vs Rust CLI byte-for-byte (stdout / stderr / exit code)",
+  "workspace": "../..",
+  "legacy_repos": "../../.work/oracle",
+  "timeout_s": 120,
+  "impls": {
+    "python": {
+      "cwd": "{workspace}",
+      "cmd": [
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "sdc"
+      ],
+      "env": {
+        "PYTHONPATH": "{legacy_repos}/sdc/src",
+        "PYTHONUTF8": "1"
+      },
+      "tokens": {
+        "data": "{workspace}/data",
+        "ir": "{workspace}/.work/ir"
+      }
+    },
+    "rust": {
+      "cwd": "{workspace}",
+      "cmd": [
+        "{workspace}/target/release/sdc{exe_ext}"
+      ],
+      "env": {},
+      "tokens": {
+        "data": "{workspace}/data",
+        "ir": "{workspace}/.work/ir"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "help top",
+      "args": [
+        "--help"
+      ]
+    },
+    {
+      "id": "version",
+      "args": [
+        "--version"
+      ]
+    },
+    {
+      "id": "no args",
+      "args": []
+    },
+    {
+      "id": "bogus cmd",
+      "args": [
+        "bogus"
+      ]
+    },
+    {
+      "id": "sub help selfcheck",
+      "args": [
+        "selfcheck",
+        "--help"
+      ]
+    },
+    {
+      "id": "sub help synth",
+      "args": [
+        "synth",
+        "--help"
+      ]
+    },
+    {
+      "id": "sub help run",
+      "args": [
+        "run",
+        "--help"
+      ]
+    },
+    {
+      "id": "sub help bench",
+      "args": [
+        "bench",
+        "--help"
+      ]
+    },
+    {
+      "id": "sub help parse",
+      "args": [
+        "parse",
+        "--help"
+      ]
+    },
+    {
+      "id": "sub help check",
+      "args": [
+        "check",
+        "--help"
+      ]
+    },
+    {
+      "id": "sub help checklist",
+      "args": [
+        "checklist",
+        "--help"
+      ]
+    },
+    {
+      "id": "sub help report",
+      "args": [
+        "report",
+        "--help"
+      ]
+    },
+    {
+      "id": "sub help gui",
+      "args": [
+        "gui",
+        "--help"
+      ]
+    },
+    {
+      "id": "run missing --case",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run"
+      ]
+    },
+    {
+      "id": "run bad option",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "x.json",
+        "--nope"
+      ]
+    },
+    {
+      "id": "run bad module choice",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "x.json",
+        "--module",
+        "bad"
+      ]
+    },
+    {
+      "id": "selfcheck text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "selfcheck"
+      ]
+    },
+    {
+      "id": "selfcheck json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "selfcheck",
+        "--json"
+      ]
+    },
+    {
+      "id": "run A2 text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "{workspace}/data/examples/A2-fillet-weld.json"
+      ]
+    },
+    {
+      "id": "run A2 json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "{workspace}/data/examples/A2-fillet-weld.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "run A5 text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "{workspace}/data/examples/A5-column-buckling.json"
+      ]
+    },
+    {
+      "id": "run A5 json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "{workspace}/data/examples/A5-column-buckling.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "run module mismatch",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--module",
+        "butt_weld",
+        "--case",
+        "{workspace}/data/examples/A2-fillet-weld.json"
+      ]
+    },
+    {
+      "id": "run missing file",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "run",
+        "--case",
+        "nope/missing.json"
+      ]
+    },
+    {
+      "id": "synth check",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "synth",
+        "--check"
+      ]
+    },
+    {
+      "id": "bench cases",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases"
+      ]
+    },
+    {
+      "id": "bench cases json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--json"
+      ]
+    },
+    {
+      "id": "bench allow",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--allow-indeterminate"
+      ]
+    },
+    {
+      "id": "bench allow json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--json",
+        "--allow-indeterminate"
+      ]
+    },
+    {
+      "id": "bench multi",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--all"
+      ]
+    },
+    {
+      "id": "bench parse no ir-dir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--parse"
+      ]
+    },
+    {
+      "id": "bench parse allow",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--parse",
+        "--allow-indeterminate"
+      ]
+    },
+    {
+      "id": "bench cases workdir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--cases",
+        "--workdir",
+        "x"
+      ]
+    },
+    {
+      "id": "bench sweep ir-dir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--sweep",
+        "--ir-dir",
+        "x"
+      ]
+    },
+    {
+      "id": "parse no args",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse"
+      ]
+    },
+    {
+      "id": "parse both",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "a",
+        "--dir",
+        "b"
+      ]
+    },
+    {
+      "id": "parse missing dir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--dir",
+        "nope_dir"
+      ]
+    },
+    {
+      "id": "parse single docx text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/data/synth/docx/SYNTH-0013.docx",
+        "--out",
+        ".work/out/one.ir.json"
+      ]
+    },
+    {
+      "id": "parse single docx json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/data/synth/docx/SYNTH-0013.docx",
+        "--out",
+        ".work/out/one.ir.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "parse single txt",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/fixtures/rules_kb/docs/doc_low.txt",
+        "--out",
+        ".work/out/low.ir.json"
+      ]
+    },
+    {
+      "id": "parse single module",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/data/synth/docx/SYNTH-0005.docx",
+        "--out",
+        ".work/out/five.ir.json",
+        "--module",
+        "fillet_weld"
+      ]
+    },
+    {
+      "id": "parse bad format",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--doc",
+        "{workspace}/data/README.md"
+      ]
+    },
+    {
+      "id": "parse batch",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "parse",
+        "--dir",
+        "{workspace}/data/synth/docx",
+        "--out-dir",
+        ".work/out/batch"
+      ]
+    },
+    {
+      "id": "check missing ir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check"
+      ]
+    },
+    {
+      "id": "check 0013 text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/one.ir.json"
+      ]
+    },
+    {
+      "id": "check 0013 json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "check 0000 text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/batch/SYNTH-0000.ir.json"
+      ]
+    },
+    {
+      "id": "check 0000 json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/batch/SYNTH-0000.ir.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "check --out",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "check",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--out",
+        ".work/out/check.docx"
+      ]
+    },
+    {
+      "id": "checklist no ir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist"
+      ]
+    },
+    {
+      "id": "checklist no ir json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--json"
+      ]
+    },
+    {
+      "id": "checklist with ir",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--ir",
+        ".work/out/one.ir.json"
+      ]
+    },
+    {
+      "id": "checklist with ir json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "checklist answers",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--answers",
+        "{workspace}/harness/cases/answers.json"
+      ]
+    },
+    {
+      "id": "checklist --out",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "checklist",
+        "--ir",
+        ".work/out/one.ir.json",
+        "--out",
+        ".work/out/checklist.docx"
+      ]
+    },
+    {
+      "id": "report missing out",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "report",
+        "--case",
+        "x.json"
+      ]
+    },
+    {
+      "id": "report A2",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "report",
+        "--case",
+        "{workspace}/data/examples/A2-fillet-weld.json",
+        "--out",
+        ".work/out/r-a2.docx"
+      ]
+    },
+    {
+      "id": "report A5",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "report",
+        "--case",
+        "{workspace}/data/examples/A5-column-buckling.json",
+        "--out",
+        ".work/out/r-a5.docx"
+      ]
+    },
+    {
+      "id": "data dir nonexistent",
+      "args": [
+        "--data-dir",
+        "nonexistent_dir",
+        "selfcheck"
+      ]
+    },
+    {
+      "id": "untracked option before cmd",
+      "args": [
+        "--nope",
+        "selfcheck"
+      ]
+    },
+    {
+      "id": "data-dir missing value",
+      "args": [
+        "--data-dir"
+      ]
+    },
+    {
+      "id": "fixture run butt_weld json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_butt_weld.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture run butt_weld text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_butt_weld.json"
+      ]
+    },
+    {
+      "id": "fixture run fillet_weld json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_fillet_weld.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture run fillet_weld text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_fillet_weld.json"
+      ]
+    },
+    {
+      "id": "fixture run bolt_normal json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_bolt_normal.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture run bolt_normal text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_bolt_normal.json"
+      ]
+    },
+    {
+      "id": "fixture run bolt_hsb_friction json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_bolt_hsb_friction.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture run bolt_hsb_friction text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_bolt_hsb_friction.json"
+      ]
+    },
+    {
+      "id": "fixture run column_buckling json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_column_buckling.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture run column_buckling text",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_column_buckling.json"
+      ]
+    },
+    {
+      "id": "fixture unit variant",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_fillet_kn_cm.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture broken grade",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/broken_grade.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture forbidden slot",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/forbidden_slot.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture bad forces",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/bad_forces.json"
+      ]
+    },
+    {
+      "id": "fixture missing required",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/missing_required.json"
+      ]
+    },
+    {
+      "id": "fixture bad group",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/bad_group.json"
+      ]
+    },
+    {
+      "id": "fixture a5 out of range",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "run",
+        "--case",
+        "{workspace}/harness/cases/cards/a5_out_of_range.json",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture bench json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "bench",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture selfcheck json",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "selfcheck",
+        "--json"
+      ]
+    },
+    {
+      "id": "fixture report",
+      "args": [
+        "--data-dir",
+        "{workspace}/fixtures/kb",
+        "report",
+        "--case",
+        "{workspace}/harness/cases/cards/ok_fillet_weld.json",
+        "--out",
+        ".work/out/r-fix.docx"
+      ]
+    },
+    {
+      "id": "bench parse",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--parse",
+        "--ir-dir",
+        "{workspace}/.work/ir"
+      ]
+    },
+    {
+      "id": "bench parse json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--parse",
+        "--ir-dir",
+        "{workspace}/.work/ir",
+        "--json"
+      ]
+    },
+    {
+      "id": "bench audit",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--audit",
+        "--ir-dir",
+        "{workspace}/.work/ir"
+      ]
+    },
+    {
+      "id": "bench audit json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--audit",
+        "--ir-dir",
+        "{workspace}/.work/ir",
+        "--json"
+      ]
+    },
+    {
+      "id": "bench all text",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--all",
+        "--workdir",
+        ".work/suite"
+      ]
+    },
+    {
+      "id": "bench all json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--all",
+        "--json",
+        "--workdir",
+        ".work/suite"
+      ]
+    },
+    {
+      "id": "bench all markdown",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--all",
+        "--markdown",
+        "--workdir",
+        ".work/suite"
+      ]
+    },
+    {
+      "id": "bench all allow",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--all",
+        "--allow-indeterminate",
+        "--workdir",
+        ".work/suite"
+      ]
+    },
+    {
+      "id": "bench sweep",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--sweep",
+        "--workdir",
+        ".work/suite"
+      ]
+    },
+    {
+      "id": "bench sweep json",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--sweep",
+        "--json",
+        "--workdir",
+        ".work/suite"
+      ]
+    },
+    {
+      "id": "bench sweep markdown",
+      "args": [
+        "--data-dir",
+        "{workspace}/data",
+        "bench",
+        "--sweep",
+        "--markdown",
+        "--workdir",
+        ".work/suite"
+      ]
+    }
+  ]
+}

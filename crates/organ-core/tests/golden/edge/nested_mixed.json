@@ -1,0 +1,47 @@
+{
+  "product": "示例",
+  "summary": {
+    "blocking": 1,
+    "total": 3,
+    "verdicts": {
+      "ok": 2,
+      "rejected": 1
+    }
+  },
+  "records": [
+    {
+      "id": "a@b:1",
+      "item_id": "a",
+      "verdict": "ok",
+      "message": "通过 — 含破折号",
+      "basis_ref": {
+        "code": "GB 50017-2017",
+        "clause": "11.2.1",
+        "version": "2017",
+        "text": ""
+      },
+      "evidence": {
+        "ratio": 0.8571428571428571,
+        "need_adjust": false,
+        "nested": {
+          "list": [
+            1,
+            2.0,
+            null,
+            true,
+            "字符串"
+          ],
+          "empty": {}
+        }
+      }
+    },
+    {
+      "id": "b@c:2",
+      "verdict": "rejected",
+      "message": "不合格",
+      "basis_ref": null,
+      "evidence": {}
+    }
+  ],
+  "empty_top": []
+}
